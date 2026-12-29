@@ -1,0 +1,2678 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ASP.NET Core 框架全覽</title>
+<meta name="description" content="微軟開源框架 ASP.NET Core 完整學習站：20 個模組、心智圖口訣、8 個可操作實作台、速記卡與測驗，白話文講到懂。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+<style>
+:root{
+  --bg:#0d0b1e; --bg2:#141126; --surface:#1a1633; --surface2:#221c42; --surface3:#2a2352;
+  --ink:#f2efff; --muted:#b3aad9; --faint:#8a81b8; --line:#342c5e;
+  --brand:#7c4dff; --brand-deep:#512bd4; --brand-soft:#2c2160;
+  --cyan:#2dd4ee; --teal:#2ee6a8; --amber:#ffc24d; --rose:#ff6b9d; --red:#ff7070;
+  --code-bg:#100d24; --shadow:0 18px 44px rgba(4,2,20,.5);
+  --radius:16px; --nav-h:56px;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f4f2fc; --bg2:#ece8fa; --surface:#ffffff; --surface2:#f6f3ff; --surface3:#ece6fd;
+    --ink:#1d1738; --muted:#4d4470; --faint:#6f639c; --line:#d9d1f2;
+    --brand:#512bd4; --brand-deep:#3d1fa8; --brand-soft:#e6defc;
+    --cyan:#0077a8; --teal:#047857; --amber:#b45309; --rose:#be185d; --red:#b91c1c;
+    --code-bg:#171233; --shadow:0 14px 34px rgba(60,40,140,.16);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 14px)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.75;font-size:16.5px;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--brand);color:#fff}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:64px 0 8px}
+h2.sec-title{font-size:clamp(26px,4vw,36px);font-weight:900;letter-spacing:.01em;line-height:1.3}
+.sec-lead{color:var(--muted);max-width:760px;margin-top:10px}
+.sec-head{margin-bottom:30px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase;margin-bottom:10px}
+.kicker::before{content:"";width:26px;height:2px;background:var(--cyan);border-radius:2px}
+
+/* ---------- nav ---------- */
+nav.topbar{position:sticky;top:0;z-index:60;height:var(--nav-h);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav.topbar .wrap{display:flex;align-items:center;gap:4px;height:100%;overflow-x:auto;scrollbar-width:none}
+nav.topbar .wrap::-webkit-scrollbar{display:none}
+nav.topbar a{flex:0 0 auto;color:var(--muted);font-weight:700;font-size:14.5px;padding:8px 13px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center}
+nav.topbar a:hover{color:var(--ink);background:var(--surface2);text-decoration:none}
+nav.topbar a.gh{margin-left:auto;color:#fff;background:var(--brand-deep);border:1px solid var(--brand)}
+nav.topbar a.gh:hover{background:var(--brand)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:58px 0 46px;background:
+  radial-gradient(900px 480px at 85% -10%,color-mix(in srgb,var(--brand) 42%,transparent),transparent 62%),
+  radial-gradient(700px 420px at -10% 30%,color-mix(in srgb,var(--cyan) 20%,transparent),transparent 60%),
+  linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(34px,5.6vw,58px);font-weight:900;line-height:1.18;letter-spacing:.005em}
+.hero h1 .grad{background:linear-gradient(92deg,var(--brand) 0%,var(--cyan) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{margin-top:18px;font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:620px}
+.hero .sub b{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;font-weight:800;font-size:15.5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px);text-decoration:none;background:var(--surface2)}
+.btn.primary{background:linear-gradient(92deg,var(--brand-deep),var(--brand));color:#fff;border-color:transparent}
+.btn.primary:hover{background:linear-gradient(92deg,var(--brand),var(--brand-deep))}
+.stat-band{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:40px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px;text-align:center}
+.stat .num{font-family:"JetBrains Mono",monospace;font-size:clamp(20px,3vw,28px);font-weight:700;color:var(--cyan);line-height:1.2}
+.stat .lbl{font-size:13px;color:var(--muted);font-weight:700;margin-top:2px}
+.hero-code{background:var(--code-bg);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;transform:rotate(1.2deg)}
+.hero-code .bar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.09)}
+.hero-code .dot{width:11px;height:11px;border-radius:50%}
+.hero-code .fname{margin-left:8px;font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#a79fd0}
+.hero-code pre{padding:18px 20px;font-size:13.5px;line-height:1.85;color:#e6e2ff;overflow-x:auto}
+.hero-code .cm{color:#7d74ad}.hero-code .kw{color:#c792ea}.hero-code .str{color:#9ece8a}.hero-code .fn{color:#7dd3fc}.hero-code .num2{color:#ffc24d}
+.hero-note{margin-top:16px;font-size:13.5px;color:var(--faint)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.pillar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.pillar .ic{font-size:26px;line-height:1}
+.pillar h3{font-size:17px;margin:10px 0 6px}
+.pillar p{font-size:14.5px;color:var(--muted)}
+
+/* ---------- generic cards / tables ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+table.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+table.tbl th,table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tbl th{color:var(--cyan);font-weight:800;white-space:nowrap}
+table.tbl tr:last-child td{border-bottom:none}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:800;background:var(--brand-soft);color:var(--ink);border:1px solid var(--line)}
+.tag.cy{background:color-mix(in srgb,var(--cyan) 16%,transparent)}
+.tag.am{background:color-mix(in srgb,var(--amber) 18%,transparent)}
+.tag.ro{background:color-mix(in srgb,var(--rose) 16%,transparent)}
+.tag.te{background:color-mix(in srgb,var(--teal) 16%,transparent)}
+
+/* timeline */
+.timeline{position:relative;margin-top:8px;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--brand),var(--cyan))}
+.tl-item{position:relative;padding:10px 0 10px 14px}
+.tl-item::before{content:"";position:absolute;left:-24px;top:20px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--brand)}
+.tl-item .yr{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--cyan);font-size:14px}
+.tl-item h4{display:inline;font-size:16.5px;margin-left:8px}
+.tl-item p{color:var(--muted);font-size:14.5px;max-width:820px}
+
+/* architecture layers */
+.layers{display:flex;flex-direction:column;gap:8px}
+.layer{border-radius:12px;padding:13px 18px;border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.layer b{font-size:15.5px}
+.layer span{font-size:13.5px;color:var(--muted)}
+.layer.l1{background:color-mix(in srgb,var(--cyan) 13%,var(--surface))}
+.layer.l2{background:color-mix(in srgb,var(--brand) 16%,var(--surface))}
+.layer.l3{background:color-mix(in srgb,var(--rose) 11%,var(--surface))}
+.layer.l4{background:color-mix(in srgb,var(--amber) 12%,var(--surface))}
+.layer.l5{background:color-mix(in srgb,var(--teal) 11%,var(--surface))}
+
+/* ---------- mind map ---------- */
+.mindmap-box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.mindmap-svg{width:100%;height:auto;display:block}
+.mm-branch-cards{display:none}
+@media (max-width:820px){.mindmap-svg{display:none}.mm-branch-cards{display:grid;gap:14px}}
+.mm-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface2)}
+.mm-card h4{font-size:16px;margin-bottom:4px}
+.mm-card .chant{color:var(--amber);font-weight:800;font-size:14px;margin-bottom:10px}
+.mm-node{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin-top:8px;cursor:pointer;color:var(--ink);font-family:inherit;font-size:14.5px;min-height:44px;align-items:center}
+.mm-node:hover{border-color:var(--brand)}
+.mm-node .chant-sm{color:var(--amber);font-weight:700;font-size:13px;white-space:nowrap}
+.mm-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:13px;color:var(--muted)}
+
+/* ---------- modules ---------- */
+.mod-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.search-box{flex:1 1 260px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 18px}
+.search-box input{flex:1;background:none;border:none;outline:none;color:var(--ink);font-size:15.5px;font-family:inherit;min-height:38px;min-width:0}
+.search-box input::placeholder{color:var(--faint)}
+.chip-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;min-height:40px}
+.chip-btn[aria-pressed="true"]{background:var(--brand-deep);color:#fff;border-color:transparent}
+.mod-count{font-size:14px;color:var(--faint);font-weight:700}
+.module{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:20px;box-shadow:0 8px 26px rgba(4,2,20,.18)}
+.module.hidden{display:none}
+.mod-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+.mod-head .left{display:flex;gap:16px;align-items:flex-start;min-width:0}
+.mod-num{flex:0 0 auto;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:19px;color:#fff;background:linear-gradient(140deg,var(--brand-deep),var(--brand))}
+.mod-head h3{font-size:clamp(20px,3vw,25px);font-weight:900;line-height:1.35}
+.mod-head .en{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--cyan);font-weight:600}
+.mod-head .tags{display:flex;gap:6px;flex-wrap:wrap}
+.analogy{margin-top:16px;background:var(--surface2);border:1px dashed var(--line);border-radius:14px;padding:14px 18px;font-size:15.5px}
+.analogy b{color:var(--amber)}
+.mod-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+.mod-cols h5{font-size:14px;letter-spacing:.06em;color:var(--cyan);margin-bottom:8px;font-weight:900}
+.points{list-style:none}
+.points li{position:relative;padding:5px 0 5px 24px;font-size:15px;color:var(--ink)}
+.points li::before{content:"▸";position:absolute;left:4px;color:var(--brand);font-weight:900}
+.points li b{color:var(--cyan)}
+.code-block{background:var(--code-bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.code-block .bar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.09)}
+.code-block .fname{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#a79fd0}
+.copy-btn{background:rgba(255,255,255,.09);color:#e6e2ff;border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:6px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;min-height:34px}
+.copy-btn:hover{background:rgba(255,255,255,.18)}
+.code-block pre{padding:15px 17px;overflow-x:auto;font-size:13.3px;line-height:1.8}
+.code-block pre code{background:none;padding:0;color:#e6e2ff;font-family:"JetBrains Mono",monospace}
+.diagram{margin-top:18px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.diagram h5{font-size:14px;letter-spacing:.06em;color:var(--cyan);margin-bottom:12px;font-weight:900}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.flow .box{flex:1 1 120px;background:var(--surface);border:1.5px solid var(--brand);border-radius:12px;padding:10px 12px;text-align:center}
+.flow .box b{display:block;font-size:14.5px;line-height:1.45}
+.flow .box span{font-size:12.5px;color:var(--muted);line-height:1.5;display:block;margin-top:2px}
+.flow .arrow{align-self:center;color:var(--cyan);font-weight:900;font-size:18px;flex:0 0 auto}
+.mini-mm{margin-top:18px}
+.mini-mm h5{font-size:14px;letter-spacing:.06em;color:var(--cyan);margin-bottom:10px;font-weight:900}
+.mini-mm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mini-node{background:var(--brand-soft);border:1px solid var(--line);border-radius:12px;padding:11px 13px;text-align:center}
+.mini-node b{display:block;font-size:14.5px;line-height:1.45}
+.mini-node span{display:block;margin-top:3px;font-size:13px;font-weight:800;color:var(--amber)}
+.mod-foot{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.ask-box{background:color-mix(in srgb,var(--rose) 8%,var(--surface));border:1px solid var(--line);border-radius:14px;padding:14px 17px;font-size:14.5px}
+.ask-box b{color:var(--rose)}
+.oneline{background:color-mix(in srgb,var(--teal) 8%,var(--surface));border:1px solid var(--line);border-radius:14px;padding:14px 17px;font-size:14.5px}
+.oneline b{color:var(--teal)}
+.no-result{display:none;text-align:center;padding:44px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+
+/* ---------- labs ---------- */
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:20px}
+.lab-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.lab-num{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:var(--brand-soft);border:1px solid var(--line)}
+.lab h3{font-size:21px;font-weight:900;line-height:1.4}
+.lab .desc{color:var(--muted);font-size:15px;max-width:840px}
+.lab-body{margin-top:18px}
+.toggle-row{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px}
+.tgl{border:1.5px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:999px;padding:9px 17px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;min-height:42px}
+.tgl[aria-pressed="true"]{background:var(--brand-deep);border-color:var(--brand);color:#fff}
+.lab-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.console{background:var(--code-bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.95;color:#d9d3ff;min-height:96px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.console .in{color:#7dd3fc}.console .out{color:#9ece8a}.console .warn{color:#ffc24d}.console .err{color:#ff8f8f}.console .dim{color:#8a81b8}
+.pipe-viz{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 14px}
+.pipe-stage{border:1.5px solid var(--line);background:var(--surface2);border-radius:12px;padding:9px 15px;font-weight:800;font-size:14px;transition:all .25s}
+.pipe-stage.off{opacity:.32;text-decoration:line-through}
+.pipe-stage.active{border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 18%,var(--surface2));transform:translateY(-3px)}
+.pipe-stage.blocked{border-color:var(--red);background:color-mix(in srgb,var(--red) 16%,var(--surface2))}
+.pipe-arrow{color:var(--faint);font-weight:900}
+.lab input[type="text"],.lab select{background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;color:var(--ink);padding:11px 15px;font-size:15.5px;font-family:"JetBrains Mono",monospace;min-height:46px}
+.lab input[type="text"]:focus,.lab select:focus{outline:2px solid var(--brand);outline-offset:1px}
+.input-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.input-row input[type="text"]{flex:1 1 240px;min-width:0}
+.route-table{margin-top:14px}
+.result-banner{margin-top:14px;border-radius:12px;padding:13px 17px;font-weight:800;font-size:15px;border:1px solid var(--line)}
+.result-banner.ok{background:color-mix(in srgb,var(--teal) 13%,var(--surface))}
+.result-banner.no{background:color-mix(in srgb,var(--red) 11%,var(--surface))}
+.di-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.di-col{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface2)}
+.di-col h4{font-family:"JetBrains Mono",monospace;font-size:15.5px}
+.di-col .life{font-size:13.5px;color:var(--muted);margin:4px 0 10px}
+.di-col .inst{font-family:"JetBrains Mono",monospace;font-size:13px;line-height:2;word-break:break-all}
+.inst-id{display:inline-block;padding:1px 9px;border-radius:7px;background:var(--brand-soft);border:1px solid var(--line);margin:2px 2px 2px 0;font-weight:700}
+.status-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.status-cell{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface2);cursor:pointer;text-align:left;color:var(--ink);font-family:inherit;min-height:64px}
+.status-cell:hover{border-color:var(--brand)}
+.status-cell .code-num{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:18px}
+.status-cell .code-name{font-size:13px;color:var(--muted);font-weight:700}
+.s2{color:var(--teal)}.s3{color:var(--cyan)}.s4{color:var(--amber)}.s5{color:var(--red)}
+.cfg-layers{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.cfg-layer{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px 16px;background:var(--surface2);font-size:14.5px}
+.cfg-layer .src{font-weight:900;min-width:170px}
+.cfg-layer .val{font-family:"JetBrains Mono",monospace}
+.cfg-layer.winner{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--surface2))}
+.cache-items{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px}
+.cache-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.cache-stat{flex:1 1 120px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface2)}
+.cache-stat .n{font-family:"JetBrains Mono",monospace;font-size:23px;font-weight:700}
+.cache-stat .t{font-size:12.5px;color:var(--muted);font-weight:700}
+.journey{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.j-step{flex:1 1 130px;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface2);opacity:.45;transition:all .25s}
+.j-step b{display:block;font-size:14px}
+.j-step span{font-size:12.5px;color:var(--muted)}
+.j-step.done{opacity:.85;border-color:var(--teal)}
+.j-step.now{opacity:1;border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 14%,var(--surface2));transform:translateY(-3px)}
+.j-detail{border:1px solid var(--line);border-radius:14px;padding:17px 19px;background:var(--surface2);font-size:15px;min-height:92px}
+.j-detail b{color:var(--cyan)}
+
+/* ---------- flashcards ---------- */
+.flash-wrap{max-width:680px;margin:0 auto}
+.flash-scene{perspective:1200px}
+.flash-card{position:relative;width:100%;min-height:300px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.1,.2,1);cursor:pointer;background:none;border:none;font-family:inherit;text-align:left;padding:0}
+.flash-card.flipped{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:30px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flash-front{background:linear-gradient(145deg,var(--brand-deep),var(--brand) 70%,color-mix(in srgb,var(--cyan) 55%,var(--brand)));color:#fff}
+.flash-front .q-label{font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.14em;opacity:.85;font-weight:700}
+.flash-front .q{font-size:clamp(21px,3.4vw,28px);font-weight:900;line-height:1.5;margin-top:10px}
+.flash-front .hint{margin-top:16px;font-size:13.5px;opacity:.85}
+.flash-back{background:var(--surface);color:var(--ink);transform:rotateY(180deg)}
+.flash-back .a{font-size:17px;line-height:1.85}
+.flash-back .chant-line{margin-top:14px;font-weight:900;color:var(--amber);font-size:16px}
+.flash-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:18px}
+.flash-pos{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--muted);min-width:76px;text-align:center}
+.flash-score{text-align:center;margin-top:12px;font-size:14.5px;color:var(--muted);font-weight:700}
+.flash-score b{color:var(--teal)}
+
+/* ---------- quiz ---------- */
+.quiz-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.quiz-progress{flex:1 1 200px;height:12px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.quiz-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--cyan));transition:width .35s}
+.quiz-meta{font-weight:800;color:var(--muted);font-size:14.5px}
+.q-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px}
+.q-card .q-cat{margin-bottom:10px}
+.q-card .q-text{font-size:clamp(17px,2.6vw,20px);font-weight:800;line-height:1.65}
+.q-opts{display:grid;gap:10px;margin-top:18px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:14px 17px;font-size:15.5px;color:var(--ink);cursor:pointer;font-family:inherit;line-height:1.65;min-height:52px}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt .letter{flex:0 0 auto;width:28px;height:28px;border-radius:8px;background:var(--brand-soft);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13.5px;margin-top:1px}
+.q-opt.correct{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 13%,var(--surface2))}
+.q-opt.correct .letter{background:var(--teal);color:#fff}
+.q-opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 11%,var(--surface2))}
+.q-opt.wrong .letter{background:var(--red);color:#fff}
+.q-opt:disabled{cursor:default;opacity:.92}
+.q-explain{display:none;margin-top:16px;border-radius:14px;padding:15px 18px;font-size:15px;border:1px solid var(--line);background:var(--surface2)}
+.q-explain.show{display:block}
+.q-explain b{color:var(--cyan)}
+.quiz-result{display:none;text-align:center;padding:38px 24px}
+.quiz-result.show{display:block}
+.quiz-result .score-big{font-family:"JetBrains Mono",monospace;font-size:clamp(44px,8vw,68px);font-weight:700;color:var(--cyan);line-height:1.1}
+.quiz-result p{color:var(--muted);max-width:520px;margin:12px auto 0}
+
+/* ---------- roadmap / interview / glossary ---------- */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.road-stage{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;position:relative}
+.road-stage .wk{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;color:var(--cyan);letter-spacing:.1em}
+.road-stage h4{font-size:17.5px;margin:6px 0 8px}
+.road-stage ul{list-style:none;font-size:14px;color:var(--muted)}
+.road-stage li{padding:3px 0 3px 18px;position:relative}
+.road-stage li::before{content:"·";position:absolute;left:5px;font-weight:900;color:var(--brand)}
+.road-stage .goal{margin-top:12px;font-size:13.5px;font-weight:800;color:var(--amber)}
+details.qa{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:11px;overflow:hidden}
+details.qa summary{cursor:pointer;padding:17px 20px;font-weight:800;font-size:16px;list-style:none;display:flex;gap:12px;align-items:center;min-height:56px}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary .qmark{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--brand-deep);color:#fff;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:14px}
+details.qa summary::after{content:"＋";margin-left:auto;color:var(--cyan);font-weight:900}
+details.qa[open] summary::after{content:"－"}
+details.qa .ans{padding:0 20px 19px 62px;color:var(--muted);font-size:15px}
+details.qa .ans b{color:var(--ink)}
+.glossary-tools{margin-bottom:16px}
+footer{margin-top:80px;border-top:1px solid var(--line);background:var(--bg2);padding:44px 0}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr;gap:30px}
+footer h4{font-size:16px;margin-bottom:10px}
+footer p,footer li{font-size:14px;color:var(--muted)}
+footer ul{list-style:none}
+footer li{padding:4px 0}
+footer li a{display:inline-flex;align-items:center;min-height:32px}
+.src-note{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+
+/* mobile fit: grid children must not be blown out by code blocks */
+.hero-grid>*,.grid2>*,.grid3>*,.pillars>*,.mod-cols>*,.mod-foot>*,.di-grid>*,.road>*,.stat-band>*,.mini-mm-grid>*,footer .cols>*{min-width:0}
+.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.grid2,.mod-cols,.mod-foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.grid3,.pillars,.di-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.road{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat-band{grid-template-columns:repeat(5,minmax(0,1fr))}
+.mini-mm-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hero-code,.code-block,.console{max-width:100%}
+.cfg-layer .val{word-break:break-all;min-width:0}
+table.tbl{min-width:580px}
+body{overflow-x:clip}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-code{transform:none}
+  .mod-cols,.mod-foot,.grid2{grid-template-columns:1fr}
+  .grid3,.pillars{grid-template-columns:1fr}
+  .mini-mm-grid{grid-template-columns:1fr 1fr}
+  .di-grid{grid-template-columns:1fr}
+  .road{grid-template-columns:1fr 1fr}
+  .stat-band{grid-template-columns:repeat(3,1fr)}
+  footer .cols{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  section{padding:46px 0 4px}
+  .module,.lab,.q-card{padding:20px 17px}
+  .road{grid-template-columns:1fr}
+  .stat-band{grid-template-columns:repeat(2,1fr)}
+  .flow{flex-direction:column}
+  .flow .arrow{transform:rotate(90deg)}
+  details.qa .ans{padding-left:20px}
+  .flash-face{padding:24px 20px}
+}
+@media print{
+  nav.topbar,.hero-cta,.mod-tools,.lab-actions,.flash-nav{display:none}
+  body{background:#fff;color:#111}
+}
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="章節導覽">
+  <div class="wrap">
+    <a href="#overview">總覽</a>
+    <a href="#mindmap">心智圖</a>
+    <a href="#modules">20 模組</a>
+    <a href="#labs">實作台</a>
+    <a href="#flashcards">速記卡</a>
+    <a href="#quiz">測驗</a>
+    <a href="#roadmap">學習路線</a>
+    <a href="#interview">面試問答</a>
+    <a href="#glossary">名詞表</a>
+    <a class="gh" href="https://github.com/dotnet/aspnetcore" target="_blank" rel="noopener">GitHub 原始碼 ↗</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">Microsoft Open Source · MIT License</span>
+        <h1>ASP.NET Core<br><span class="grad">框架全覽</span></h1>
+        <p class="sub">微軟開源的網站後端框架，用 <b>C#</b> 寫網站、Web API 與即時通訊，<b>Windows、Linux、Mac 都能跑</b>。這頁把整個框架拆成 20 個模組，用白話、比喻、心智圖口訣與可操作的模擬器，一次講完整。</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#mindmap">先看心智圖</a>
+          <a class="btn" href="#labs">直接玩實作台</a>
+          <a class="btn" href="#quiz">測測自己懂多少</a>
+        </div>
+        <p class="hero-note">本站是學習整理，框架本身是微軟的開源專案 dotnet/aspnetcore，原始碼公開在 GitHub。</p>
+      </div>
+      <div class="hero-code" aria-label="最小 ASP.NET Core 程式範例">
+        <div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="fname">Program.cs — 整個網站就這幾行</span></div>
+        <pre><code><span class="cm">// 1. 蓋好工廠（建立應用程式）</span>
+<span class="kw">var</span> builder = WebApplication.<span class="fn">CreateBuilder</span>(args);
+<span class="kw">var</span> app = builder.<span class="fn">Build</span>();
+
+<span class="cm">// 2. 開一條櫃檯：有人敲門就回話</span>
+app.<span class="fn">MapGet</span>(<span class="str">"/"</span>, () =&gt; <span class="str">"你好，我是 ASP.NET Core"</span>);
+app.<span class="fn">MapGet</span>(<span class="str">"/api/time"</span>, () =&gt; <span class="kw">new</span> { now = DateTime.Now });
+
+<span class="cm">// 3. 開門營業</span>
+app.<span class="fn">Run</span>();</code></pre>
+      </div>
+    </div>
+
+    <div class="stat-band" aria-label="專案與本站規模">
+      <div class="stat"><div class="num">38,618</div><div class="lbl">GitHub 星星（2026-12-27）</div></div>
+      <div class="stat"><div class="num">10,889</div><div class="lbl">Forks 分叉數</div></div>
+      <div class="stat"><div class="num">v10.0.16</div><div class="lbl">最新版（.NET 10 LTS）</div></div>
+      <div class="stat"><div class="num">20</div><div class="lbl">教學模組全包</div></div>
+      <div class="stat"><div class="num">8 + 24</div><div class="lbl">實作台 + 測驗題</div></div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar"><div class="ic">🌐</div><h3>跨平台，不綁 Windows</h3><p>舊版 ASP.NET 只能在 Windows 的 IIS 上跑；Core 版從零重寫，Linux 伺服器、Docker 容器、雲端都能部署，成本大幅降低。</p></div>
+      <div class="pillar"><div class="ic">🧩</div><h3>模組化，要什麼裝什麼</h3><p>框架拆成一個個 NuGet 套件：只要 API 就不載入畫面引擎，程式小、啟動快。內建依賴注入、設定、紀錄，不用再外掛。</p></div>
+      <div class="pillar"><div class="ic">🚀</div><h3>效能是招牌</h3><p>內建 Kestrel 伺服器以高吞吐量聞名，在 TechEmpower 效能榜長期名列前茅；還能編譯成 Native AOT 原生執行檔，啟動近乎瞬間。</p></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= 總覽 ================= -->
+<section id="overview">
+  <div class="sec-head">
+    <span class="kicker">Overview</span>
+    <h2 class="sec-title">先搞懂：它到底是什麼</h2>
+    <p class="sec-lead">把一個網站想成一家餐廳：瀏覽器是客人、HTTP 是點餐單、ASP.NET Core 是整間店的營運系統——門口接待（Kestrel）、動線安排（Middleware 管線）、櫃檯分工（路由）、廚師（你的程式碼）、倉庫（資料庫）。框架幫你把開店的基礎建設全包，你專心寫菜單（業務邏輯）。</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 style="font-size:19px;margin-bottom:14px">🏗️ 架構分層圖（由上而下）</h3>
+      <div class="layers">
+        <div class="layer l1"><b>你的應用程式</b><span>Controllers / Minimal API / Blazor 元件 / Razor Pages</span></div>
+        <div class="layer l2"><b>框架功能層</b><span>路由、模型繫結、驗證、身分驗證、快取、SignalR</span></div>
+        <div class="layer l3"><b>Middleware 管線</b><span>一串攔截器：例外處理 → HTTPS → 靜態檔 → 路由 → 授權</span></div>
+        <div class="layer l4"><b>Kestrel 網頁伺服器</b><span>真正接 HTTP 連線的引擎，跨平台、高效能</span></div>
+        <div class="layer l5"><b>.NET 執行環境</b><span>CLR 虛擬機、JIT 編譯、垃圾回收 GC、基礎類別庫</span></div>
+      </div>
+      <p style="margin-top:14px;font-size:14px;color:var(--muted)">口訣：<b style="color:var(--amber)">「應框管伺執」</b>——應用、框架、管線、伺服器、執行環境，由上而下五層。</p>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:19px;margin-bottom:6px">🕰️ 發展時間軸</h3>
+      <div class="timeline">
+        <div class="tl-item"><span class="yr">2014</span><h4>原始碼上 GitHub</h4><p>微軟把新一代框架開源，倉庫 dotnet/aspnetcore 建立，走向跨平台。</p></div>
+        <div class="tl-item"><span class="yr">2016</span><h4>ASP.NET Core 1.0</h4><p>從零重寫的第一版，Middleware 管線與依賴注入成為核心設計。</p></div>
+        <div class="tl-item"><span class="yr">2019</span><h4>3.0：Blazor Server 登場</h4><p>用 C# 寫前端互動介面，不必碰 JavaScript 的時代開始。</p></div>
+        <div class="tl-item"><span class="yr">2020</span><h4>.NET 5 大統一</h4><p>.NET Core 與 .NET Framework 合流，版本號直接跳到 5，之後每年 11 月一版。</p></div>
+        <div class="tl-item"><span class="yr">2021</span><h4>.NET 6：Minimal API</h4><p>幾行程式就能開 API，Program.cs 大幅瘦身，新手門檻驟降。</p></div>
+        <div class="tl-item"><span class="yr">2023</span><h4>.NET 8：Blazor Web App + Aspire</h4><p>Blazor 統一渲染模式；.NET Aspire 讓雲原生開發變簡單。</p></div>
+        <div class="tl-item"><span class="yr">2025</span><h4>.NET 10 LTS</h4><p>長期支援版（支援至 2028 年 11 月）：Blazor 強化、Minimal API 內建驗證、OpenAPI 3.1、Passkey 無密碼登入、C# 14。</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3 style="font-size:19px;margin-bottom:12px">⚖️ 新舊對照：ASP.NET（舊） vs ASP.NET Core（新）</h3>
+    <div style="overflow-x:auto">
+    <table class="tbl">
+      <tr><th>比較項目</th><th>舊 ASP.NET（.NET Framework）</th><th>ASP.NET Core</th></tr>
+      <tr><td><b>作業系統</b></td><td>只能 Windows</td><td>Windows / Linux / Mac 全通</td></tr>
+      <tr><td><b>伺服器</b></td><td>綁死 IIS</td><td>內建 Kestrel，也可放 IIS / Nginx 後面</td></tr>
+      <tr><td><b>開源</b></td><td>閉源，微軟說了算</td><td>MIT 開源，原始碼全公開</td></tr>
+      <tr><td><b>組裝方式</b></td><td>全家桶，全部一起載入</td><td>模組化 NuGet 套件，要什麼裝什麼</td></tr>
+      <tr><td><b>設定檔</b></td><td>web.config（XML）</td><td>appsettings.json + 環境變數</td></tr>
+      <tr><td><b>依賴注入</b></td><td>要外掛第三方套件</td><td>內建，一等公民</td></tr>
+      <tr><td><b>效能</b></td><td>普通</td><td>業界頂尖水準，支援 Native AOT</td></tr>
+      <tr><td><b>現況</b></td><td>維護模式，不再加新功能</td><td>主力發展，每年出新版</td></tr>
+    </table>
+    </div>
+    <p style="margin-top:12px;font-size:14px;color:var(--muted)">口訣：<b style="color:var(--amber)">「舊綁窗、新跨台；舊閉源、新開源」</b>。面試被問差異，先講跨平台與開源，再講模組化與效能。</p>
+  </div>
+
+  <div class="grid3" style="margin-top:16px">
+    <div class="card"><h3 style="font-size:17px;margin-bottom:8px">✅ 適合做</h3><p style="color:var(--muted);font-size:14.5px">企業後台系統、Web API、電商後端、即時聊天（SignalR）、Blazor 全端應用、微服務、雲端原生服務。台灣金融、政府、製造業的 .NET 系統大量採用。</p></div>
+    <div class="card"><h3 style="font-size:17px;margin-bottom:8px">🤔 要想一下</h3><p style="color:var(--muted);font-size:14.5px">純靜態網站殺雞用牛刀；團隊完全沒 C# 經驗且專案極小，Node/Python 上手更快；需要龐大前端生態系時，React/Vue 仍是主流搭配。</p></div>
+    <div class="card"><h3 style="font-size:17px;margin-bottom:8px">🎯 學它得到什麼</h3><p style="color:var(--muted);font-size:14.5px">一套語言 C# 打通前後端（Blazor）、強型別帶來的可維護性、微軟生態系的完整工具鏈。國營與金融機構招考的程式類科，.NET 是常見指定技術。</p></div>
+  </div>
+</section>
+
+<!-- ================= 心智圖 ================= -->
+<section id="mindmap">
+  <div class="sec-head">
+    <span class="kicker">Mind Map</span>
+    <h2 class="sec-title">整體心智圖：六大分支，一眼看完</h2>
+    <p class="sec-lead">先背這張圖，再逐章深入。每個節點都有記憶口訣（金色字），點節點直接跳到對應模組。六大分支口訣：<b style="color:var(--amber)">「基管呈資安維」</b>——基礎、管線、呈現、資料、安全、維運。</p>
+  </div>
+  <div class="mindmap-box">
+    <svg class="mindmap-svg" id="mindmapSvg" viewBox="0 0 1240 780" role="img" aria-label="ASP.NET Core 整體心智圖：六大分支與節點口訣"></svg>
+    <div class="mm-branch-cards" id="mindmapCards"></div>
+    <div class="mm-legend">
+      <span><span class="tag cy">基礎</span> 語言與啟動</span>
+      <span><span class="tag">管線</span> 請求怎麼走</span>
+      <span><span class="tag ro">呈現</span> 畫面與 API</span>
+      <span><span class="tag te">資料</span> 存取與設定</span>
+      <span><span class="tag am">安全</span> 登入與權限</span>
+      <span><span class="tag">維運</span> 效能與部署</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 模組 ================= -->
+<section id="modules">
+  <div class="sec-head">
+    <span class="kicker">20 Modules</span>
+    <h2 class="sec-title">二十個模組，逐章拆解</h2>
+    <p class="sec-lead">每章固定五件套：白話比喻、重點條列、程式範例（可複製）、流程圖解、小心智圖口訣，外加「常被問」與「一句話速記」。可用搜尋或分類篩選。</p>
+  </div>
+  <div class="mod-tools">
+    <div class="search-box">
+      <span aria-hidden="true">🔍</span>
+      <input type="text" id="modSearch" placeholder="搜尋模組：試試「路由」「快取」「Blazor」…" aria-label="搜尋模組">
+    </div>
+    <button class="chip-btn" data-cat="all" aria-pressed="true">全部</button>
+    <button class="chip-btn" data-cat="基礎" aria-pressed="false">基礎</button>
+    <button class="chip-btn" data-cat="管線" aria-pressed="false">管線</button>
+    <button class="chip-btn" data-cat="呈現" aria-pressed="false">呈現</button>
+    <button class="chip-btn" data-cat="資料" aria-pressed="false">資料</button>
+    <button class="chip-btn" data-cat="安全" aria-pressed="false">安全</button>
+    <button class="chip-btn" data-cat="維運" aria-pressed="false">維運</button>
+    <span class="mod-count" id="modCount"></span>
+  </div>
+  <div id="moduleList"></div>
+  <div class="no-result" id="modNoResult">找不到符合的模組，換個關鍵字試試。</div>
+</section>
+
+<!-- ================= 實作台 ================= -->
+<section id="labs">
+  <div class="sec-head">
+    <span class="kicker">Hands-on Labs</span>
+    <h2 class="sec-title">八個實作台：動手玩才記得住</h2>
+    <p class="sec-lead">這些模擬器在瀏覽器裡即時運算，邏輯照框架的真實行為設計：管線順序、路由比對、DI 生命週期、設定覆蓋、快取命中——點下去看結果，比讀十遍文字有用。</p>
+  </div>
+
+  <!-- Lab 1 Middleware -->
+  <div class="lab" id="lab-pipeline">
+    <div class="lab-head"><div class="lab-num">🧅</div><div>
+      <h3>實作台 1：Middleware 管線模擬器</h3>
+      <p class="desc">請求像洋蔥一樣一層層穿進去、再一層層穿回來。開關下面的攔截器，再送出請求，觀察進出順序；試試關掉「身分驗證」或開啟「維護模式」看短路效果。</p>
+    </div></div>
+    <div class="lab-body">
+      <div class="toggle-row" id="pipeToggles"></div>
+      <div class="pipe-viz" id="pipeViz"></div>
+      <div class="lab-actions">
+        <button class="btn primary" id="pipeSend">送出請求 GET /api/orders</button>
+        <button class="btn" id="pipeSendAnon">未登入送出（無 Token）</button>
+        <button class="btn" id="pipeClear">清空紀錄</button>
+      </div>
+      <div class="console" id="pipeConsole" aria-live="polite"><span class="dim">// 按「送出請求」，看請求如何穿過管線…</span></div>
+    </div>
+  </div>
+
+  <!-- Lab 2 Routing -->
+  <div class="lab" id="lab-routing">
+    <div class="lab-head"><div class="lab-num">🧭</div><div>
+      <h3>實作台 2：路由比對器</h3>
+      <p class="desc">輸入 HTTP 方法與路徑，系統照真實規則比對下方路由表：參數擷取、型別約束（<code>{id:int}</code>）、萬用字元（<code>{*path}</code>）、找不到回 404、路徑對但方法錯回 405。</p>
+    </div></div>
+    <div class="lab-body">
+      <div class="input-row">
+        <select id="routeMethod" aria-label="HTTP 方法">
+          <option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option>
+        </select>
+        <input type="text" id="routePath" value="/api/products/42" aria-label="請求路徑" spellcheck="false">
+        <button class="btn primary" id="routeGo">比對</button>
+      </div>
+      <div class="toggle-row" style="margin-top:12px" id="routePresets"></div>
+      <div class="route-table" style="overflow-x:auto">
+        <table class="tbl" id="routeTable">
+          <tr><th>方法</th><th>路由範本</th><th>處理者</th><th>結果</th></tr>
+        </table>
+      </div>
+      <div class="result-banner" id="routeResult" aria-live="polite">按「比對」看結果。</div>
+    </div>
+  </div>
+
+  <!-- Lab 3 DI -->
+  <div class="lab" id="lab-di">
+    <div class="lab-head"><div class="lab-num">💉</div><div>
+      <h3>實作台 3：依賴注入生命週期模擬</h3>
+      <p class="desc">同一個服務用三種生命週期註冊。模擬兩個請求、每個請求各取用兩次，看實例編號怎麼變：Transient 每次全新、Scoped 同請求共用、Singleton 全域唯一。</p>
+    </div></div>
+    <div class="lab-body">
+      <div class="di-grid">
+        <div class="di-col"><h4>Transient</h4><div class="life">暫時性：每次取用都新建</div><div class="inst" id="diTransient">—</div></div>
+        <div class="di-col"><h4>Scoped</h4><div class="life">範圍性：同一個請求內共用</div><div class="inst" id="diScoped">—</div></div>
+        <div class="di-col"><h4>Singleton</h4><div class="life">單例：整個程式只建一次</div><div class="inst" id="diSingleton">—</div></div>
+      </div>
+      <div class="lab-actions">
+        <button class="btn primary" id="diRun">模擬兩個請求</button>
+        <button class="btn" id="diReset">重置（程式重啟）</button>
+      </div>
+      <div class="console" id="diConsole" aria-live="polite"><span class="dim">// 按「模擬兩個請求」，觀察三種生命週期的實例編號…</span></div>
+    </div>
+  </div>
+
+  <!-- Lab 4 Status codes -->
+  <div class="lab" id="lab-status">
+    <div class="lab-head"><div class="lab-num">🚦</div><div>
+      <h3>實作台 4：HTTP 狀態碼圖鑑</h3>
+      <p class="desc">API 回應的第一句話就是狀態碼。點任一格看白話解釋與 ASP.NET Core 裡怎麼回傳。口訣：<b style="color:var(--amber)">「2 成功、3 轉址、4 你錯、5 我錯」</b>。</p>
+    </div></div>
+    <div class="lab-body">
+      <div class="toggle-row" id="statusFilters">
+        <button class="tgl" data-f="all" aria-pressed="true">全部</button>
+        <button class="tgl" data-f="2" aria-pressed="false">2xx 成功</button>
+        <button class="tgl" data-f="3" aria-pressed="false">3xx 轉址</button>
+        <button class="tgl" data-f="4" aria-pressed="false">4xx 用戶端錯誤</button>
+        <button class="tgl" data-f="5" aria-pressed="false">5xx 伺服器錯誤</button>
+      </div>
+      <div class="status-grid" id="statusGrid"></div>
+      <div class="result-banner ok" id="statusDetail" aria-live="polite">點一個狀態碼看說明。</div>
+    </div>
+  </div>
+
+  <!-- Lab 5 Config -->
+  <div class="lab" id="lab-config">
+    <div class="lab-head"><div class="lab-num">⚙️</div><div>
+      <h3>實作台 5：設定優先順序模擬</h3>
+      <p class="desc">同一個設定值 <code>ConnectionStrings:Default</code> 在四個來源都有定義，誰贏？規則：<b>後載入的蓋掉先載入的</b>。切換環境（Development / Production）看結果變化。</p>
+    </div></div>
+    <div class="lab-body">
+      <div class="toggle-row" id="cfgEnv">
+        <button class="tgl" data-env="Development" aria-pressed="true">Development 開發環境</button>
+        <button class="tgl" data-env="Production" aria-pressed="false">Production 正式環境</button>
+        <button class="tgl" id="cfgEnvVar" aria-pressed="false">＋ 環境變數覆蓋</button>
+        <button class="tgl" id="cfgCmd" aria-pressed="false">＋ 命令列參數覆蓋</button>
+      </div>
+      <div class="cfg-layers" id="cfgLayers"></div>
+      <div class="result-banner ok" id="cfgResult" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Lab 6 Cache -->
+  <div class="lab" id="lab-cache">
+    <div class="lab-head"><div class="lab-num">⚡</div><div>
+      <h3>實作台 6：記憶體快取模擬</h3>
+      <p class="desc">點商品查詢：第一次要查資料庫（慢），之後從快取拿（快），但快取 8 秒後過期。觀察命中率怎麼爬升——這就是快取存在的理由。</p>
+    </div></div>
+    <div class="lab-body">
+      <div class="cache-items" id="cacheItems"></div>
+      <div class="console" id="cacheConsole" aria-live="polite"><span class="dim">// 點上方任一商品查詢，連點同一個看速度差…</span></div>
+      <div class="cache-stats">
+        <div class="cache-stat"><div class="n" id="cacheHit" style="color:var(--teal)">0</div><div class="t">命中 HIT</div></div>
+        <div class="cache-stat"><div class="n" id="cacheMiss" style="color:var(--amber)">0</div><div class="t">未命中 MISS</div></div>
+        <div class="cache-stat"><div class="n" id="cacheRate" style="color:var(--cyan)">—</div><div class="t">命中率</div></div>
+        <div class="cache-stat"><div class="n" id="cacheSaved" style="color:var(--rose)">0 ms</div><div class="t">累計省下時間</div></div>
+      </div>
+      <div class="lab-actions"><button class="btn" id="cacheClear">清空快取與統計</button></div>
+    </div>
+  </div>
+
+  <!-- Lab 7 Program.cs generator -->
+  <div class="lab" id="lab-gen">
+    <div class="lab-head"><div class="lab-num">🛠️</div><div>
+      <h3>實作台 7：Program.cs 產生器</h3>
+      <p class="desc">勾選你要的功能，即時組出一份正確順序的 Program.cs。注意規律：<b>先註冊服務（builder 階段），再排管線（app 階段）</b>，順序錯了程式就出問題。</p>
+    </div></div>
+    <div class="lab-body">
+      <div class="toggle-row" id="genToggles"></div>
+      <div class="code-block">
+        <div class="bar"><span class="fname">Program.cs（即時產生）</span><button class="copy-btn" id="genCopy">複製程式碼</button></div>
+        <pre><code id="genCode" class="language-csharp"></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lab 8 Journey -->
+  <div class="lab" id="lab-journey">
+    <div class="lab-head"><div class="lab-num">🛣️</div><div>
+      <h3>實作台 8：請求生命週期步進器</h3>
+      <p class="desc">一個請求從瀏覽器出發到拿到回應，完整走一遍。按「下一步」逐步看每站發生什麼事——這條路就是整個框架的骨幹。</p>
+    </div></div>
+    <div class="lab-body">
+      <div class="journey" id="journeySteps"></div>
+      <div class="j-detail" id="journeyDetail" aria-live="polite"></div>
+      <div class="lab-actions">
+        <button class="btn" id="jPrev">← 上一步</button>
+        <button class="btn primary" id="jNext">下一步 →</button>
+        <button class="btn" id="jReset">回到起點</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 速記卡 ================= -->
+<section id="flashcards">
+  <div class="sec-head">
+    <span class="kicker">Flashcards</span>
+    <h2 class="sec-title">速記卡：20 張翻牌記憶</h2>
+    <p class="sec-lead">先自己想答案，再點卡片翻面對照。會的按「記住了」，不會的按「再想想」——誠實面對自己，弱點才會浮出來。</p>
+  </div>
+  <div class="flash-wrap">
+    <div class="flash-scene">
+      <button class="flash-card" id="flashCard" aria-label="速記卡，點擊翻面">
+        <span class="flash-face flash-front">
+          <span class="q-label" id="flashCat">FLASHCARD</span>
+          <span class="q" id="flashQ"></span>
+          <span class="hint">先想 5 秒，再點卡片翻面看答案</span>
+        </span>
+        <span class="flash-face flash-back">
+          <span class="a" id="flashA"></span>
+          <span class="chant-line" id="flashChant"></span>
+        </span>
+      </button>
+    </div>
+    <div class="flash-nav">
+      <button class="btn" id="flashPrev">← 上一張</button>
+      <span class="flash-pos" id="flashPos">1 / 20</span>
+      <button class="btn" id="flashNext">下一張 →</button>
+      <button class="btn" id="flashShuffle">🔀 洗牌</button>
+    </div>
+    <div class="flash-nav">
+      <button class="btn primary" id="flashKnow">✓ 記住了</button>
+      <button class="btn" id="flashAgain">↺ 還不熟</button>
+    </div>
+    <p class="flash-score" id="flashScore">已記住 <b>0</b> / 20 張</p>
+  </div>
+</section>
+
+<!-- ================= 測驗 ================= -->
+<section id="quiz">
+  <div class="sec-head">
+    <span class="kicker">Quiz</span>
+    <h2 class="sec-title">綜合測驗：24 題驗收</h2>
+    <p class="sec-lead">涵蓋六大分支，答完立刻看解析。目標：第一次 15 題以上算入門，20 題以上可以去面試了。</p>
+  </div>
+  <div class="quiz-bar">
+    <div class="quiz-progress"><i id="quizBarFill"></i></div>
+    <span class="quiz-meta" id="quizMeta">第 1 / 24 題</span>
+    <span class="quiz-meta" id="quizScoreMeta">答對 0</span>
+  </div>
+  <div class="q-card" id="quizCard">
+    <div class="q-cat"><span class="tag cy" id="quizCat"></span></div>
+    <div class="q-text" id="quizText"></div>
+    <div class="q-opts" id="quizOpts"></div>
+    <div class="q-explain" id="quizExplain"></div>
+    <div class="lab-actions" style="margin-bottom:0">
+      <button class="btn primary" id="quizNext" style="display:none">下一題 →</button>
+    </div>
+  </div>
+  <div class="q-card quiz-result" id="quizResult">
+    <div class="score-big" id="quizFinalScore">0 / 24</div>
+    <p id="quizFinalMsg"></p>
+    <div class="lab-actions" style="justify-content:center">
+      <button class="btn primary" id="quizRestart">重新測驗（題目洗牌）</button>
+      <a class="btn" href="#modules">回去複習模組</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 學習路線 ================= -->
+<section id="roadmap">
+  <div class="sec-head">
+    <span class="kicker">Roadmap</span>
+    <h2 class="sec-title">四階段學習路線</h2>
+    <p class="sec-lead">照這個順序讀本站模組，每階段都有明確的驗收目標。不要跳級：管線與 DI 沒懂，後面全部會卡。</p>
+  </div>
+  <div class="road">
+    <div class="road-stage">
+      <div class="wk">STAGE 1 · 打地基</div>
+      <h4>語言與啟動</h4>
+      <ul>
+        <li>模組 1：.NET 與 C# 基礎</li>
+        <li>模組 2：Program.cs 啟動流程</li>
+        <li>模組 3：Kestrel 與 Hosting</li>
+        <li>模組 6：Minimal API 先玩起來</li>
+      </ul>
+      <p class="goal">驗收：能自己開一個 API 並回傳 JSON</p>
+    </div>
+    <div class="road-stage">
+      <div class="wk">STAGE 2 · 懂骨幹</div>
+      <h4>管線與注入</h4>
+      <ul>
+        <li>模組 4：Middleware 管線</li>
+        <li>模組 5：Routing 路由</li>
+        <li>模組 10：依賴注入 DI</li>
+        <li>模組 11、12：設定與 Logging</li>
+      </ul>
+      <p class="goal">驗收：能畫出請求走過的每一站</p>
+    </div>
+    <div class="road-stage">
+      <div class="wk">STAGE 3 · 做功能</div>
+      <h4>資料與安全</h4>
+      <ul>
+        <li>模組 7、8、9：MVC / Razor / Blazor</li>
+        <li>模組 13：EF Core 資料存取</li>
+        <li>模組 14、15：驗證與授權</li>
+        <li>模組 16：Web API 與 OpenAPI</li>
+      </ul>
+      <p class="goal">驗收：做出有登入、有資料庫的完整小系統</p>
+    </div>
+    <div class="road-stage">
+      <div class="wk">STAGE 4 · 上生產</div>
+      <h4>效能與維運</h4>
+      <ul>
+        <li>模組 17：SignalR 與 gRPC</li>
+        <li>模組 18：快取與效能</li>
+        <li>模組 19：背景服務</li>
+        <li>模組 20：測試、部署、Aspire</li>
+      </ul>
+      <p class="goal">驗收：能把系統打包 Docker 上線</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 面試問答 ================= -->
+<section id="interview">
+  <div class="sec-head">
+    <span class="kicker">Interview</span>
+    <h2 class="sec-title">面試與考試常問 12 題</h2>
+    <p class="sec-lead">每題給「30 秒標準答法」：先講結論，再講理由。點開看答案，先自己默念一遍再對照。</p>
+  </div>
+  <div id="qaList"></div>
+</section>
+
+<!-- ================= 名詞表 ================= -->
+<section id="glossary">
+  <div class="sec-head">
+    <span class="kicker">Glossary</span>
+    <h2 class="sec-title">名詞表：24 個術語白話翻譯</h2>
+    <p class="sec-lead">看不懂文件時先來這裡查。搜尋支援中英文。</p>
+  </div>
+  <div class="glossary-tools">
+    <div class="search-box">
+      <span aria-hidden="true">🔍</span>
+      <input type="text" id="glossSearch" placeholder="搜尋名詞：試試「管線」「DI」「Kestrel」…" aria-label="搜尋名詞">
+    </div>
+  </div>
+  <div class="card" style="padding:8px 22px">
+    <div style="overflow-x:auto">
+      <table class="tbl" id="glossTable">
+        <tr><th>術語</th><th>白話意思</th><th>口訣</th></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>關於本站</h4>
+        <p>本站是 ASP.NET Core 的學習整理與展示：20 個模組、整體與逐章心智圖口訣、8 個可操作模擬器、20 張速記卡、24 題測驗、12 題面試問答、24 個名詞。框架本身為微軟開源專案（MIT 授權），本站不主張其著作權；學會之後，請用自己的雙手做出屬於自己的作品。</p>
+      </div>
+      <div>
+        <h4>原始專案與延伸</h4>
+        <ul>
+          <li><a href="https://github.com/dotnet/aspnetcore" target="_blank" rel="noopener">dotnet/aspnetcore — GitHub 原始碼倉庫 ↗</a></li>
+          <li>星星數 38,618、Forks 10,889（2026-12-27 查證）</li>
+          <li>最新版 v10.0.16，.NET 10 為 LTS 長期支援版（至 2028 年 11 月）</li>
+          <li>授權：MIT，商用免費</li>
+        </ul>
+      </div>
+    </div>
+    <p class="src-note">資料來源：GitHub 倉庫 dotnet/aspnetcore 公開資訊（2026 年 12 月查證）；.NET 10 功能依微軟公開發行資訊整理。星星數與版本會隨時間變動，請以 GitHub 即時數據為準。模擬器為教學簡化模型，行為原則與框架一致，細節以官方文件為準。</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+<script>
+"use strict";
+/* ============================================================
+   資料區：心智圖、20 模組、速記卡、測驗、問答、名詞
+   ============================================================ */
+var MINDMAP = [
+  { branch:"基礎", color:"#2dd4ee", chant:"基：語言先行、啟動跟上", nodes:[
+    { name:".NET 與 C#", chant:"語言是根", mod:1 },
+    { name:"Program.cs 啟動", chant:"先建後跑", mod:2 },
+    { name:"Kestrel 伺服器", chant:"門口接待", mod:3 } ]},
+  { branch:"管線", color:"#7c4dff", chant:"管：洋蔥進出、路由分流", nodes:[
+    { name:"Middleware 管線", chant:"洋蔥模型", mod:4 },
+    { name:"Routing 路由", chant:"看門牌找人", mod:5 },
+    { name:"依賴注入 DI", chant:"要什麼給什麼", mod:10 } ]},
+  { branch:"呈現", color:"#ff6b9d", chant:"呈：API 輕、MVC 全、Blazor 互動", nodes:[
+    { name:"Minimal API", chant:"幾行開櫃", mod:6 },
+    { name:"MVC / Razor", chant:"分工合作", mod:7 },
+    { name:"Blazor", chant:"C# 寫前端", mod:9 } ]},
+  { branch:"資料", color:"#2ee6a8", chant:"資：設定分層、資料有 ORM", nodes:[
+    { name:"Configuration 設定", chant:"後蓋先贏", mod:11 },
+    { name:"EF Core", chant:"物件變表格", mod:13 },
+    { name:"Logging 紀錄", chant:"黑盒子", mod:12 } ]},
+  { branch:"安全", color:"#ffc24d", chant:"安：先驗身分、再查權限", nodes:[
+    { name:"Authentication 驗證", chant:"你是誰", mod:14 },
+    { name:"Authorization 授權", chant:"你能做什麼", mod:15 },
+    { name:"Web API / OpenAPI", chant:"合約先行", mod:16 } ]},
+  { branch:"維運", color:"#9b8cff", chant:"維：快取加速、部署打包", nodes:[
+    { name:"SignalR / gRPC", chant:"即時與高速", mod:17 },
+    { name:"快取與效能", chant:"記住答案", mod:18 },
+    { name:"測試與部署", chant:"打包上線", mod:20 } ]}
+];
+
+var MODULES = [
+{ id:1, cat:"基礎", title:".NET 與 C# 基礎", en:".NET Runtime & C# Language", tags:["必修","地基"],
+  analogy:"<b>比喻：</b>.NET 是整座工廠的水電與機台（執行環境），C# 是工人說的語言，ASP.NET Core 是這座工廠裡專門做網站的產線。語言不懂，產線再好也操作不了。",
+  points:[
+    "<b>CLR 執行環境</b>：C# 先編譯成中間碼（IL），執行時再由 JIT 即時編譯成機器碼，跨平台靠的就是這一層。",
+    "<b>GC 垃圾回收</b>：不用手動釋放記憶體，沒人用的物件自動回收；代價是要懂「大物件、長壽物件」的成本。",
+    "<b>強型別</b>：變數型別編譯時就定死，錯誤提早爆出來，大型專案好維護——這是企業愛用 .NET 的主因。",
+    "<b>async / await</b>：等待資料庫、網路時不佔住執行緒，一台伺服器能同時服務更多人，網站開發必備。",
+    "<b>LINQ</b>：用統一語法查詢集合與資料庫，像在 C# 裡寫 SQL，EF Core 的查詢就靠它。",
+    "<b>SDK vs Runtime</b>：開發裝 SDK（含編譯工具），上線伺服器只需 Runtime；.NET 10 搭配 C# 14。"
+  ],
+  codeName:"Basics.cs", lang:"csharp",
+  code:`// 強型別 + LINQ + async：C# 三大日常
+var prices = new List<int> { 120, 450, 80, 990 };
+var expensive = prices.Where(p => p > 400)
+                      .OrderByDescending(p => p)
+                      .ToList();          // LINQ 查詢
+
+// async：等資料庫時不卡住執行緒
+async Task<string> GetUserNameAsync(int id)
+{
+    var user = await db.Users.FindAsync(id);
+    return user?.Name ?? "查無此人";   // ?? 是空值合併運算子
+}`,
+  diagramTitle:"圖解：C# 程式怎麼變成能跑的東西",
+  diagram:[["C# 原始碼","你寫的 .cs 檔"],["編譯器","轉成中間碼 IL"],["CLR + JIT","執行時翻成機器碼"],["GC 垃圾回收","自動清記憶體"],["在任何平台跑","Win / Linux / Mac"]],
+  mind:[["CLR","虛擬機翻譯"],["GC","自動掃地"],["強型別","先講清楚"],["async","等時不佔位"]],
+  ask:"「.NET Core 和 .NET Framework 差在哪？」答：前者跨平台開源、後者只跑 Windows 且已停止新功能；現在統一叫 .NET，最新 LTS 是 .NET 10。",
+  one:"C# 是語言、.NET 是舞台、ASP.NET Core 是網站產線。" },
+
+{ id:2, cat:"基礎", title:"Program.cs 啟動流程", en:"Startup & WebApplication Builder", tags:["必修","骨幹"],
+  analogy:"<b>比喻：</b>開店前的準備分兩段：先「備料註冊」（把服務登記進容器），再「排動線開門」（把管線排好、開始接客）。順序反了，店開不起來。",
+  points:[
+    "<b>CreateBuilder</b>：建立建造者，自動載入設定檔、Logging、DI 容器——地基一次打好。",
+    "<b>builder.Services</b>：註冊服務的地方（AddControllers、AddDbContext…），Build() 之後就不能再加。",
+    "<b>builder.Build()</b>：把註冊好的東西組裝成 app，之後進入排管線階段。",
+    "<b>app.UseXxx()</b>：依序排 Middleware，順序就是請求通過的順序，排錯功能就失效。",
+    "<b>app.MapXxx()</b>：掛上端點（路由），最後 <b>app.Run()</b> 開始監聽請求。",
+    "<b>頂層陳述式</b>：.NET 6 起不用寫 class Program 與 Main，程式從第一行直接跑，新手友善。"
+  ],
+  codeName:"Program.cs", lang:"csharp",
+  code:`var builder = WebApplication.CreateBuilder(args);
+
+// ── 階段一：註冊服務（備料）──
+builder.Services.AddControllers();
+builder.Services.AddDbContext<AppDb>(opt =>
+    opt.UseSqlServer(builder.Configuration
+        .GetConnectionString("Default")));
+builder.Services.AddScoped<IOrderService, OrderService>();
+
+var app = builder.Build();   // 組裝完成
+
+// ── 階段二：排管線 + 掛端點（開門）──
+app.UseHttpsRedirection();
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapControllers();
+app.Run();`,
+  diagramTitle:"圖解：啟動兩階段",
+  diagram:[["CreateBuilder","載入設定與容器"],["Services 註冊","登記所有服務"],["Build()","組裝成 app"],["Use 排管線","決定請求動線"],["Map 掛端點","Run 開門營業"]],
+  mind:[["先註冊","備料階段"],["後排管","動線階段"],["Build 分界","過了不能加"],["Run 開門","開始接客"]],
+  ask:"「為什麼服務要在 Build() 前註冊？」答：Build() 時容器就封裝完成，之後再加服務不會被組裝進去；這是刻意的設計，逼你把註冊集中管理。",
+  one:"先註冊、後排管、Build 是分界線。" },
+
+{ id:3, cat:"基礎", title:"Kestrel 伺服器與 Hosting", en:"Kestrel Web Server & Hosting", tags:["必修"],
+  analogy:"<b>比喻：</b>Kestrel 是店門口的接待員兼保全：真正接住每一條網路連線、讀懂 HTTP、把請求送進店裡。沒有它，程式只是躺在硬碟裡的檔案。",
+  points:[
+    "<b>跨平台高效能</b>：微軟自研的非同步伺服器，效能榜常客，Linux 上直接跑，不必 IIS。",
+    "<b>反向代理搭配</b>：正式環境常在 Kestrel 前面放 Nginx / IIS，負責 HTTPS 憑證、負載平衡、擋攻擊。",
+    "<b>監聽位址</b>：appsettings 或環境變數 ASPNETCORE_URLS 設定，如 http://*:5000；Docker 裡常用 8080。",
+    "<b>HTTP/2、HTTP/3</b>：Kestrel 原生支援，多工傳輸更快；gRPC 就跑在 HTTP/2 上。",
+    "<b>逾時與限制</b>：請求大小上限、連線逾時都能調，防大檔案塞爆與慢速攻擊。",
+    "<b>.localhost 開發網域</b>：.NET 10 起 Kestrel 把 *.localhost 視為安全本機網域，開發憑證更好用。"
+  ],
+  codeName:"appsettings.json / 環境變數", lang:"json",
+  code:`{
+  "Kestrel": {
+    "Endpoints": {
+      "Http":  { "Url": "http://*:5000" },
+      "Https": { "Url": "https://*:5001" }
+    },
+    "Limits": {
+      "MaxRequestBodySize": 10485760,
+      "KeepAliveTimeout": "00:02:00"
+    }
+  }
+}
+// Docker / 雲端常用環境變數覆蓋：
+// ASPNETCORE_URLS=http://+:8080`,
+  diagramTitle:"圖解：正式環境的部署形狀",
+  diagram:[["使用者瀏覽器","發出 HTTPS 請求"],["Nginx / IIS","反向代理、憑證"],["Kestrel","接連線、解 HTTP"],["Middleware 管線","一層層處理"],["你的程式","回傳結果"]],
+  mind:[["Kestrel","門口接待"],["反向代理","前台保全"],["8080","容器慣例"],["HTTP/2","多工快送"]],
+  ask:"「Kestrel 能直接對外嗎？」答：可以，它本身就是完整伺服器；但正式環境多半加反向代理處理憑證、靜態檔與防護，分工更穩。",
+  one:"Kestrel 接客、代理擋門、程式做事。" },
+
+{ id:4, cat:"管線", title:"Middleware 中介軟體管線", en:"Middleware Pipeline", tags:["必修","核心"],
+  analogy:"<b>比喻：</b>機場安檢動線：查證件、過 X 光、搜身，一關一關過；任何一關攔下你，後面就不用走了。回程還要再經過每一關——這就是洋蔥模型。",
+  points:[
+    "<b>洋蔥模型</b>：請求依註冊順序穿入，處理完再逆序穿出；每層都能在進、出去時加工。",
+    "<b>短路（Short-circuit）</b>：某層直接回應、不呼叫 next，後面的層全部跳過——快取命中、未授權攔截都靠它。",
+    "<b>順序就是邏輯</b>：例外處理放最外層才接得住全部；驗證要在授權之前；靜態檔放前面省資源。",
+    "<b>內建常用層</b>：UseExceptionHandler、UseHttpsRedirection、UseStaticFiles、UseRouting、UseAuthentication、UseAuthorization。",
+    "<b>自訂 Middleware</b>：寫一個類別或 app.Use(...) 委派，記得呼叫 await next(context) 放行。",
+    "<b>HttpContext</b>：整趟旅程的隨身包，Request、Response、User、Items 都在裡面傳遞。"
+  ],
+  codeName:"Program.cs + 自訂 Middleware", lang:"csharp",
+  code:`// 順序即邏輯：由外而內排
+app.UseExceptionHandler("/error"); // 最外層接例外
+app.UseHttpsRedirection();
+app.UseStaticFiles();              // 靜態檔先給，省力
+app.UseRouting();
+app.UseAuthentication();           // 先驗身分
+app.UseAuthorization();            // 再查權限
+app.MapControllers();
+
+// 自訂一層：量測每個請求花多久
+app.Use(async (context, next) =>
+{
+    var sw = Stopwatch.StartNew();
+    await next(context);           // 放行到下一層
+    Console.WriteLine(
+        context.Request.Path + " 花了 " + sw.ElapsedMilliseconds + "ms");
+});`,
+  diagramTitle:"圖解：洋蔥模型的進與出",
+  diagram:[["例外處理","最外層保險"],["HTTPS 轉址","強制加密"],["身分驗證","你是誰"],["授權檢查","能做什麼"],["端點處理","真正做事"]],
+  mind:[["洋蔥進出","逆序返回"],["短路攔截","不呼叫 next"],["順序即邏輯","排錯就失效"],["HttpContext","隨身包"]],
+  ask:"「UseAuthentication 和 UseAuthorization 順序能換嗎？」答：不能。先知道你是誰，才查你能做什麼；換了就變成對匿名者查權限，全部被擋。",
+  one:"管線是洋蔥：進去一層層、出來逆著走。" },
+
+{ id:5, cat:"管線", title:"Routing 路由", en:"Routing & Endpoint Mapping", tags:["必修","核心"],
+  analogy:"<b>比喻：</b>大樓的門牌與櫃檯指示牌：客人報出地址（URL），路由負責把他領到正確的櫃檯（處理者），順便把門牌上的房號（參數）抄下來交給櫃檯。",
+  points:[
+    "<b>路由範本</b>：/api/products/{id} 把路徑段落變參數；{id:int} 加型別約束，不符就當沒這條路。",
+    "<b>方法也要對</b>：同路徑不同 HTTP 方法（GET/POST/PUT/DELETE）是不同端點，REST 設計的基礎。",
+    "<b>404 vs 405</b>：路徑不存在回 404；路徑存在但方法不對回 405，兩者別搞混。",
+    "<b>屬性路由</b>：在 Controller 上標 [Route]、[HttpGet(\"{id}\")]，路由跟程式放一起好維護。",
+    "<b>萬用字元</b>：{*path} 吃掉剩餘整段路徑，SPA 前端路由與檔案下載常用。",
+    "<b>比對優先序</b>：越具體的範本優先（/products/featured 勝過 /products/{id}），框架自動排序。"
+  ],
+  codeName:"ProductsController.cs", lang:"csharp",
+  code:`[ApiController]
+[Route("api/[controller]")]        // → api/products
+public class ProductsController : ControllerBase
+{
+    [HttpGet]                       // GET api/products
+    public IActionResult GetAll() => Ok(_repo.GetAll());
+
+    [HttpGet("{id:int}")]           // GET api/products/42
+    public IActionResult GetById(int id)
+        => _repo.Find(id) is { } p ? Ok(p) : NotFound();
+
+    [HttpPost]                      // POST api/products
+    public IActionResult Create(ProductDto dto)
+        => CreatedAtAction(nameof(GetById),
+               new { id = _repo.Add(dto) }, dto);
+}`,
+  diagramTitle:"圖解：一個 URL 的拆解",
+  diagram:[["GET","方法：要讀取"],["/api/products","資源：商品櫃檯"],["/42","參數 id = 42"],["?page=2","查詢字串：分頁"],["→ GetById(42)","交給處理者"]],
+  mind:[["範本參數","{id} 擷取"],["型別約束",":int 把關"],["404/405","沒路/方法錯"],["越具體越先","優先序"]],
+  ask:"「路由參數和查詢字串差在哪？」答：參數是資源身分的一部分（/products/42 是 42 號商品）；查詢字串是附加條件（?page=2 是看第 2 頁）。",
+  one:"路由看門牌找櫃檯，順手抄下房號。" },
+
+{ id:6, cat:"呈現", title:"Minimal API", en:"Minimal APIs", tags:["必修","熱門"],
+  analogy:"<b>比喻：</b>路邊小吃攤：不用裝潢、不用分工，一個攤位直接點餐出餐。小專案、微服務、快速原型，它就是最快的開店方式。",
+  points:[
+    "<b>MapGet / MapPost</b>：一行掛一個端點，處理者就是一個函式，參數自動從路由、查詢、Body 繫結。",
+    "<b>自動 JSON</b>：回傳物件自動序列化成 JSON；回傳 Results.Ok / NotFound 控制狀態碼。",
+    "<b>參數繫結聰明</b>：簡單型別從路由/查詢拿、複雜型別從 Body 拿、服務從 DI 拿，框架自己判斷。",
+    "<b>Route Group</b>：MapGroup(\"/api/orders\") 把一組端點共用前綴與篩選器，不用重複寫。",
+    "<b>Endpoint Filter</b>：端點層級的攔截器，做驗證、紀錄，相當於 MVC 的 Action Filter。",
+    "<b>.NET 10 新功能</b>：內建 DataAnnotations 驗證（AddValidation）、Server-Sent Events 串流回應。"
+  ],
+  codeName:"Program.cs（Minimal API 全貌）", lang:"csharp",
+  code:`var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddScoped<IOrderService, OrderService>();
+var app = builder.Build();
+
+var orders = app.MapGroup("/api/orders")
+                .RequireAuthorization();
+
+orders.MapGet("/", async (IOrderService svc) =>
+    await svc.GetAllAsync());
+
+orders.MapGet("/{id:int}", async (int id, IOrderService svc) =>
+    await svc.FindAsync(id) is { } o
+        ? Results.Ok(o)
+        : Results.NotFound());
+
+orders.MapPost("/", async (CreateOrder dto, IOrderService svc) =>
+{
+    var created = await svc.CreateAsync(dto);
+    return Results.Created("/api/orders/" + created.Id, created);
+});
+
+app.Run();`,
+  diagramTitle:"圖解：Minimal API 的請求處理",
+  diagram:[["MapGet 掛端點","一行一櫃檯"],["參數自動繫結","路由/Body/DI"],["函式處理","你的邏輯"],["回傳物件","自動轉 JSON"],["狀態碼","Results 控制"]],
+  mind:[["MapGet","一行開櫃"],["自動繫結","聰明拿參數"],["MapGroup","共用前綴"],["Results","控制回應"]],
+  ask:"「Minimal API 和 Controller 怎麼選？」答：小而快的服務、微服務用 Minimal；大型團隊、需要完整篩選器與慣例的專案用 Controller。兩者可並存。",
+  one:"小吃攤模式：幾行程式，API 開張。" },
+
+{ id:7, cat:"呈現", title:"MVC 與 Controllers", en:"ASP.NET Core MVC", tags:["必修","企業常用"],
+  analogy:"<b>比喻：</b>正式餐廳的分工：外場接待（Controller）接單、廚房（Model）處理食材、擺盤上桌（View）呈現。分工清楚，大店才管得動。",
+  points:[
+    "<b>MVC 三角</b>：Model 管資料與規則、View 管畫面、Controller 居中協調——關注點分離的經典。",
+    "<b>Action 方法</b>：Controller 裡每個公開方法就是一個端點，回傳 View、Json、Redirect 等結果。",
+    "<b>模型繫結與驗證</b>：表單與 JSON 自動塞進參數物件，DataAnnotations 標籤做驗證，ModelState 查結果。",
+    "<b>Filter 篩選器</b>：Action 前後、例外發生時插入邏輯：授權、紀錄、例外處理的標準做法。",
+    "<b>[ApiController]</b>：標上後自動回 400 驗證錯誤、參數來源推斷，專為 API 設計的便利模式。",
+    "<b>慣例勝於設定</b>：資料夾結構、命名規則照慣例走，少寫很多設定，團隊協作一致。"
+  ],
+  codeName:"OrdersController.cs", lang:"csharp",
+  code:`[ApiController]
+[Route("api/[controller]")]
+[Authorize]                          // 整支都要登入
+public class OrdersController : ControllerBase
+{
+    private readonly IOrderService _svc;
+    public OrdersController(IOrderService svc) => _svc = svc;
+
+    [HttpGet("{id:int}")]
+    public async Task<IActionResult> Get(int id)
+    {
+        var order = await _svc.FindAsync(id);
+        return order is null ? NotFound() : Ok(order);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Create(CreateOrderDto dto)
+    {
+        // [ApiController] 已自動擋下驗證失敗（回 400）
+        var created = await _svc.CreateAsync(dto);
+        return CreatedAtAction(nameof(Get),
+                   new { id = created.Id }, created);
+    }
+}`,
+  diagramTitle:"圖解：MVC 分工流",
+  diagram:[["請求進來","URL 對到 Action"],["Controller","協調與判斷"],["Model / Service","資料與規則"],["View / JSON","呈現結果"],["回應出去","HTML 或資料"]],
+  mind:[["M 資料","規則在這"],["V 畫面","只管呈現"],["C 協調","居中調度"],["Filter","前後攔截"]],
+  ask:"「Controller 為什麼不該直接寫資料庫查詢？」答：違反分層，難測試、難重用；查詢放 Service/Repository，Controller 只負責 HTTP 進出。",
+  one:"MVC 是餐廳分工：接待、廚房、擺盤各司其職。" },
+
+{ id:8, cat:"呈現", title:"Razor Pages 與 Razor 語法", en:"Razor Pages & Razor Syntax", tags:["頁面型網站"],
+  analogy:"<b>比喻：</b>一人小店：每個頁面自己顧自己——一個 .cshtml 畫面檔配一個 PageModel 程式檔，客人來了直接在櫃檯處理，不用繞去找經理（Controller）。",
+  points:[
+    "<b>頁面為中心</b>：檔案路徑就是網址（Pages/Products/Index.cshtml → /Products），直覺好找。",
+    "<b>PageModel</b>：OnGet 處理讀取、OnPost 處理送出，表單繫結與驗證跟 MVC 同一套。",
+    "<b>Razor 語法</b>：在 HTML 裡用 @ 切換 C#，@Model.Name 直接輸出，自動防 XSS 編碼。",
+    "<b>Tag Helpers</b>：asp-for、asp-page 等標籤輔助，寫起來像 HTML、背後是 C# 邏輯。",
+    "<b>Layout 版型</b>：共用頁首頁尾抽成 _Layout.cshtml，每頁只寫自己的內容區。",
+    "<b>適合場景</b>：內容型網站、後台表單、CRUD 管理介面；複雜互動再考慮 Blazor。"
+  ],
+  codeName:"Pages/Products/Index.cshtml", lang:"xml",
+  code:`@page
+@model ProductsIndexModel
+<h1>商品清單</h1>
+
+<table>
+@foreach (var p in Model.Products)
+{
+    <tr>
+        <td>@p.Name</td>
+        <td>@p.Price.ToString("C")</td>
+        <td>
+            <a asp-page="./Edit" asp-route-id="@p.Id">編輯</a>
+        </td>
+    </tr>
+}
+</table>
+
+<form method="post">
+    <input asp-for="NewName" placeholder="新商品名稱" />
+    <span asp-validation-for="NewName"></span>
+    <button type="submit">新增</button>
+</form>`,
+  diagramTitle:"圖解：Razor Pages 一頁一組",
+  diagram:[["網址 /Products","對到檔案路徑"],["OnGet()","先抓資料"],[".cshtml 渲染","@ 混寫 C#"],["送出表單","OnPost() 處理"],["Redirect","回到清單頁"]],
+  mind:[["路徑即網址","檔案找頁"],["OnGet/OnPost","讀寫分開"],["@ 切 C#","混寫語法"],["Tag Helper","標籤魔法"]],
+  ask:"「Razor Pages 和 MVC 怎麼選？」答：頁面導向、表單為主選 Razor Pages，簡單直接；API 或複雜流程選 MVC。兩者同屬一個框架，可混用。",
+  one:"一頁一店面：檔案在哪、網址就在哪。" },
+
+{ id:9, cat:"呈現", title:"Blazor：用 C# 寫前端", en:"Blazor Web App", tags:["加分技能","熱門"],
+  analogy:"<b>比喻：</b>以前前後端要說兩種語言（JavaScript + C#），像店裡要請兩個翻譯。Blazor 讓前台也說 C#，一支團隊、一種語言，從櫃檯到廚房全通。",
+  points:[
+    "<b>元件化</b>：畫面拆成 .razor 元件（按鈕、表格、表單），可重用、可組合，跟 React 同概念。",
+    "<b>四種渲染模式</b>：Static SSR（純伺服器渲染）、Interactive Server（SignalR 即時互動）、Interactive WebAssembly（瀏覽器裡跑 C#）、Auto（先 Server 後 WASM）。",
+    "<b>Server 模式</b>：邏輯在伺服器、畫面差異經 SignalR 推送，載入快但吃連線；適合企業內部系統。",
+    "<b>WASM 模式</b>：.NET 執行環境下載到瀏覽器，離線可跑，但首次載入較大；適合公開網站。",
+    "<b>JS 互通</b>：需要瀏覽器 API 時用 IJSRuntime 呼叫 JavaScript，不是完全不用 JS，是少用。",
+    "<b>.NET 10 強化</b>：PersistentState 狀態保存、巢狀表單驗證、QuickGrid 進階、Passkey 登入整合。"
+  ],
+  codeName:"Counter.razor", lang:"xml",
+  code:`@page "/counter"
+@rendermode InteractiveServer
+
+<h1>計數器</h1>
+<p>目前數字：@count</p>
+<button class="btn" @onclick="Increment">按我 +1</button>
+
+@if (count >= 10)
+{
+    <p>已經按了十次以上，手不痠嗎？</p>
+}
+
+@code {
+    private int count = 0;
+    private void Increment() => count++;
+}`,
+  diagramTitle:"圖解：Blazor 四種渲染模式",
+  diagram:[["Static SSR","伺服器出 HTML"],["Interactive Server","SignalR 即時推"],["WebAssembly","瀏覽器跑 C#"],["Auto","先快後離線"],["同一套元件","寫一次全通"]],
+  mind:[["元件化","積木拼畫面"],["Server 模式","伺服器互動"],["WASM 模式","瀏覽器執行"],["@onclick","事件綁定"]],
+  ask:"「Blazor Server 和 WebAssembly 差在哪？」答：Server 邏輯在伺服器、靠 SignalR 推畫面，載入快但斷線就停；WASM 把程式下載到瀏覽器跑，離線可用但首次載入大。",
+  one:"一種語言 C#，從後端寫到前端。" },
+
+{ id:10, cat:"管線", title:"依賴注入 DI", en:"Dependency Injection", tags:["必修","核心"],
+  analogy:"<b>比喻：</b>員工不用自己買工具，公司（容器）統一配發：你只要在到職單（建構子）寫需要什麼，總務就送到你桌上。換工具品牌？總務那邊改登記就好，你不用改。",
+  points:[
+    "<b>控制反轉</b>：物件不自己 new 依賴，改由容器注入——解耦合、好測試、好替換實作。",
+    "<b>三種生命週期</b>：Transient 每次新建、Scoped 每請求一個、Singleton 全程式一個，選錯會出大事。",
+    "<b>建構子注入</b>：最標準的做法，依賴一目了然；介面對介面，不要依賴具體類別。",
+    "<b>註冊方式</b>：AddScoped<IOrderService, OrderService>()，介面在前、實作在後。",
+    "<b>陷阱：Captive Dependency</b>：Singleton 抓著 Scoped 服務不放，Scoped 被迫活成 Singleton，資料串話。",
+    "<b>DbContext 是 Scoped</b>：EF Core 預設每請求一個，執行緒不安全，千萬別做成 Singleton。"
+  ],
+  codeName:"Program.cs + Service", lang:"csharp",
+  code:`// 註冊：介面 → 實作，順便定生命週期
+builder.Services.AddTransient<IEmailSender, SmtpEmailSender>();
+builder.Services.AddScoped<IOrderService, OrderService>();
+builder.Services.AddSingleton<ICacheService, MemoryCacheService>();
+
+// 使用：建構子宣告需要什麼，容器自動送來
+public class OrderService : IOrderService
+{
+    private readonly AppDb _db;
+    private readonly IEmailSender _mail;
+
+    public OrderService(AppDb db, IEmailSender mail)
+    {
+        _db = db;
+        _mail = mail;
+    }
+}`,
+  diagramTitle:"圖解：三種生命週期",
+  diagram:[["Transient","每次取用都新建"],["Scoped","同請求共用一個"],["Singleton","全程式只建一次"],["容器管理","統一配發回收"],["介面注入","換實作不改碼"]],
+  mind:[["Transient","用完即丟"],["Scoped","一請求一命"],["Singleton","與程式同壽"],["介面先行","解耦合"]],
+  ask:"「三種生命週期怎麼選？」答：無狀態輕量工具用 Transient；跟請求綁定的（DbContext、使用者資訊）用 Scoped；全域共用且執行緒安全的（快取、設定）用 Singleton。",
+  one:"要什麼寫在建構子，容器配發到桌上。" },
+
+{ id:11, cat:"資料", title:"Configuration 設定管理", en:"Configuration & Options Pattern", tags:["必修"],
+  analogy:"<b>比喻：</b>店規手冊分好幾本：總公司版（appsettings.json）、分店版（appsettings.Production.json）、店長口頭交代（環境變數）、臨時公告（命令列）。規矩衝突時，越後面的越算數。",
+  points:[
+    "<b>多來源疊加</b>：JSON 檔、環境變數、命令列、密鑰管理員，全部合併成一棵設定樹。",
+    "<b>後蓋先贏</b>：載入順序越後面優先權越高——這是實作台 5 要你親手驗證的規則。",
+    "<b>環境分檔</b>：ASPNETCORE_ENVIRONMENT 決定載入哪個 appsettings.{環境}.json，開發與正式分開。",
+    "<b>Options 模式</b>：把一組設定綁成強型別類別注入使用，比到處讀字串安全、可驗證。",
+    "<b>機密不入版控</b>：開發用 User Secrets、正式用環境變數或 Key Vault，密碼絕不寫進 Git。",
+    "<b>熱重載</b>：設定檔改了可即時生效（IOptionsMonitor），不用重啟程式。"
+  ],
+  codeName:"appsettings.json + Options", lang:"csharp",
+  code:`// appsettings.json
+// { "Smtp": { "Host": "mail.example.com", "Port": 587 } }
+
+public class SmtpOptions
+{
+    public string Host { get; set; } = "";
+    public int Port { get; set; }
+}
+
+// 註冊：把設定區段綁成強型別物件
+builder.Services.Configure<SmtpOptions>(
+    builder.Configuration.GetSection("Smtp"));
+
+// 使用：注入 IOptions<SmtpOptions>
+public class MailService(IOptions<SmtpOptions> opt)
+{
+    private readonly SmtpOptions _smtp = opt.Value;
+}`,
+  diagramTitle:"圖解：設定來源優先順序（下蓋上）",
+  diagram:[["appsettings.json","基礎設定"],["環境專屬 JSON","Production 覆蓋"],["User Secrets","開發機密"],["環境變數","部署時注入"],["命令列參數","最高優先"]],
+  mind:[["多來源","疊加合併"],["後蓋先贏","優先規則"],["環境分檔","開發/正式"],["Options","強型別綁定"]],
+  ask:"「連線字串該放哪？」答：開發放 User Secrets、正式放環境變數或 Key Vault；appsettings.json 只放非機密的預設值，絕不把正式密碼提交進版控。",
+  one:"設定像疊手冊：越後面的越算數。" },
+
+{ id:12, cat:"資料", title:"Logging 紀錄與診斷", en:"Logging & Diagnostics", tags:["維運必備"],
+  analogy:"<b>比喻：</b>飛機的黑盒子：平常沒人看，出事時全靠它還原現場。沒有紀錄的系統，半夜出問題只能通靈。",
+  points:[
+    "<b>ILogger 注入</b>：框架內建紀錄介面，注入後 LogInformation / LogWarning / LogError 分級輸出。",
+    "<b>六個等級</b>：Trace、Debug、Information、Warning、Error、Critical——正式環境通常開 Information 以上。",
+    "<b>結構化紀錄</b>：用 {OrderId} 佔位符而非字串拼接，之後才能搜尋、統計、告警。",
+    "<b>輸出目的地</b>：主控台、檔案、Application Insights、Seq、Elastic——換 Provider 不改程式。",
+    "<b>紀錄什麼</b>：請求進出、重要業務事件、例外堆疊；絕不紀錄密碼、Token、個資。",
+    "<b>健康檢查</b>：AddHealthChecks 提供 /health 端點，讓負載平衡器知道你還活著。"
+  ],
+  codeName:"OrderService.cs", lang:"csharp",
+  code:`public class OrderService(ILogger<OrderService> logger)
+{
+    public async Task CreateAsync(CreateOrderDto dto)
+    {
+        logger.LogInformation(
+            "建立訂單：客戶 {CustomerId}，金額 {Amount}",
+            dto.CustomerId, dto.Amount);
+
+        try
+        {
+            // ... 寫入資料庫
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex,
+                "訂單建立失敗：客戶 {CustomerId}", dto.CustomerId);
+            throw;
+        }
+    }
+}`,
+  diagramTitle:"圖解：紀錄等級由輕到重",
+  diagram:[["Trace / Debug","開發除錯用"],["Information","正常運作足跡"],["Warning","怪怪的但還行"],["Error","出事了要處理"],["Critical","系統要倒了"]],
+  mind:[["ILogger","注入使用"],["分級輸出","輕重有別"],["結構化","佔位符搜尋"],["不記機密","密碼禁區"]],
+  ask:"「為什麼不要用字串拼接寫 Log？」答：拼接後變成一坨文字無法查詢；結構化紀錄把參數分開存，才能依訂單編號、客戶搜尋與做儀表板。",
+  one:"Log 是黑盒子：平常用不到、出事救命。" },
+
+{ id:13, cat:"資料", title:"EF Core 資料存取", en:"Entity Framework Core (ORM)", tags:["必修","資料庫"],
+  analogy:"<b>比喻：</b>翻譯官：你說 C# 物件的話，資料庫說 SQL 的話，EF Core 在中間即時翻譯。你操作物件，它幫你產生 SQL、把結果包回物件。",
+  points:[
+    "<b>DbContext</b>：與資料庫的連線窗口，DbSet<T> 代表一張表；生命週期 Scoped，一請求一個。",
+    "<b>LINQ 查詢</b>：Where、Include、OrderBy 寫起來像操作集合，背後翻成 SQL 送出。",
+    "<b>Migration</b>：改了模型就產生遷移腳本，資料庫結構跟著版控走，團隊協作不打架。",
+    "<b>追蹤與 SaveChanges</b>：改物件屬性後呼叫 SaveChanges，EF 自動算出要 UPDATE 哪些欄位。",
+    "<b>N+1 陷阱</b>：迴圈裡逐筆查關聯資料，查詢次數爆炸；用 Include 一次撈齊。",
+    "<b>效能守則</b>：唯讀查詢加 AsNoTracking、只撈需要的欄位（Select 投影）、大量更新用 ExecuteUpdate。"
+  ],
+  codeName:"AppDb.cs + 查詢範例", lang:"csharp",
+  code:`public class AppDb(DbContextOptions<AppDb> opt)
+    : DbContext(opt)
+{
+    public DbSet<Order> Orders => Set<Order>();
+    public DbSet<Customer> Customers => Set<Customer>();
+}
+
+// 查詢：LINQ 翻成 SQL，Include 一次撈關聯
+var recent = await db.Orders
+    .Include(o => o.Customer)          // JOIN 客戶表
+    .Where(o => o.CreatedAt > DateTime.Today.AddDays(-7))
+    .OrderByDescending(o => o.CreatedAt)
+    .AsNoTracking()                    // 唯讀，不追蹤
+    .ToListAsync();
+
+// 新增：加物件、存檔，SQL 自動產生
+db.Orders.Add(new Order { CustomerId = 1, Amount = 1200 });
+await db.SaveChangesAsync();`,
+  diagramTitle:"圖解：EF Core 的翻譯流程",
+  diagram:[["C# 物件操作","LINQ 查詢/改屬性"],["EF Core 翻譯","產生 SQL"],["資料庫執行","SQL Server 等"],["結果包回物件","型別安全"],["SaveChanges","寫入變更"]],
+  mind:[["DbContext","連線窗口"],["LINQ 查詢","物件式 SQL"],["Migration","結構版控"],["N+1 陷阱","Include 解"]],
+  ask:"「EF Core 會不會很慢？」答：寫法正確時接近手寫 SQL；慢通常是 N+1、撈太多欄位、沒加索引。極端效能場景可混用 Dapper 或原生 SQL。",
+  one:"你操作物件，它翻譯 SQL。" },
+
+{ id:14, cat:"安全", title:"Authentication 身分驗證", en:"Authentication & Identity", tags:["必修","安全"],
+  analogy:"<b>比喻：</b>大樓門禁：先確認「你是誰」——刷卡（Cookie）、出示通行證（JWT Token）、還是刷臉（Passkey）。驗證只管身分，不管你能去哪一層樓。",
+  points:[
+    "<b>Cookie 驗證</b>：傳統網站登入，伺服器發一張加密票證存在瀏覽器，之後每次請求自動帶上。",
+    "<b>JWT Token</b>：API 與手機 App 常用，Token 自帶身分資訊與簽章，伺服器不用存 session，好擴展。",
+    "<b>ASP.NET Core Identity</b>：內建會員系統：註冊、登入、密碼雜湊、雙因素驗證、角色管理全包。",
+    "<b>OAuth / OIDC</b>：用 Google、Microsoft 帳號登入的標準協定，不用自己管密碼。",
+    "<b>Passkey 無密碼</b>：.NET 10 Identity 支援 WebAuthn 通行密鑰，指紋/臉部登入、防釣魚。",
+    "<b>密碼永不存明文</b>：Identity 用 PBKDF2 加鹽雜湊，就算資料庫外洩也還原不出密碼。"
+  ],
+  codeName:"Program.cs（JWT 驗證）", lang:"csharp",
+  code:`builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(opt =>
+    {
+        opt.TokenValidationParameters = new()
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidIssuer = builder.Configuration["Jwt:Issuer"],
+            ValidAudience = builder.Configuration["Jwt:Audience"],
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(
+                    builder.Configuration["Jwt:Key"]!))
+        };
+    });
+
+app.UseAuthentication();   // 排在授權之前
+app.UseAuthorization();`,
+  diagramTitle:"圖解：JWT 登入流程",
+  diagram:[["輸入帳密","送到登入 API"],["驗證通過","伺服器簽發 JWT"],["用戶端保存","之後帶在標頭"],["每請求驗簽","確認沒被竄改"],["過期刷新","Refresh Token"]],
+  mind:[["Cookie","網站票證"],["JWT","自帶身分"],["Identity","會員全包"],["Passkey","無密碼登入"]],
+  ask:"「Cookie 和 JWT 怎麼選？」答：同網站的瀏覽器應用用 Cookie（自動帶送、防護成熟）；跨平台 API、手機 App 用 JWT（無狀態、好擴展）。",
+  one:"驗證回答「你是誰」，授權才管「你能做什麼」。" },
+
+{ id:15, cat:"安全", title:"Authorization 授權", en:"Authorization & Policies", tags:["必修","安全"],
+  analogy:"<b>比喻：</b>門禁刷卡進了大樓（驗證），但財務室、機房還要另外的權限（授權）。警衛查的不是你是不是員工，而是你有沒有進這間房的資格。",
+  points:[
+    "<b>[Authorize] 標籤</b>：掛在 Controller 或 Action 上，未登入直接擋下（401），登入但沒權限回 403。",
+    "<b>角色授權</b>：[Authorize(Roles = \"Admin\")]，簡單粗暴，適合權限種類少的系統。",
+    "<b>Policy 政策</b>：把複雜規則封裝成政策（年齡、部門、訂閱狀態），[Authorize(Policy = \"VipOnly\")]。",
+    "<b>Claim 聲明</b>：身分票證裡的每一條資訊（部門、等級）都是 Claim，政策就是檢查 Claim 的組合。",
+    "<b>資源型授權</b>：只能改自己的訂單——需要先撈出資源再判斷，用 IAuthorizationService 手動檢查。",
+    "<b>401 vs 403</b>：401 是「你沒表明身分」、403 是「知道你是誰但不准進」；.NET 10 API 預設正確回這兩個碼，不再亂轉址。"
+  ],
+  codeName:"授權三種寫法", lang:"csharp",
+  code:`// 1. 角色：最簡單
+[Authorize(Roles = "Admin")]
+[HttpDelete("{id}")]
+public IActionResult Delete(int id) => Ok();
+
+// 2. 政策：規則集中定義
+builder.Services.AddAuthorization(opt =>
+{
+    opt.AddPolicy("VipOnly", policy =>
+        policy.RequireClaim("Membership", "Vip", "Platinum"));
+});
+
+[Authorize(Policy = "VipOnly")]
+[HttpGet("vip-area")]
+public IActionResult VipArea() => Ok();
+
+// 3. 資源型：只能改自己的訂單
+var result = await _auth.AuthorizeAsync(
+    User, order, "OrderOwner");
+if (!result.Succeeded) return Forbid();`,
+  diagramTitle:"圖解：401 與 403 的分界",
+  diagram:[["沒帶票證","401 未驗證"],["票證過期","401 重新登入"],["身分確認","進入授權檢查"],["權限不足","403 禁止進入"],["權限足夠","放行處理"]],
+  mind:[["Authorize","掛牌把關"],["Role 角色","粗分權限"],["Policy 政策","細查規則"],["401/403","沒身分/沒權限"]],
+  ask:"「Authentication 和 Authorization 差在哪？」答：前者確認你是誰（登入），後者決定你能做什麼（權限）。順序不能反，401 與 403 就是這樣分的。",
+  one:"先驗身分、再查權限，401 與 403 分清楚。" },
+
+{ id:16, cat:"安全", title:"Web API 設計與 OpenAPI", en:"Web API Design & OpenAPI / Swagger", tags:["必修","對外介面"],
+  analogy:"<b>比喻：</b>API 是餐廳的外帶窗口，OpenAPI 文件是貼在窗口的菜單：有什麼菜、怎麼點、會拿到什麼，寫得清清楚楚，客人（前端/合作方）不用進廚房問。",
+  points:[
+    "<b>REST 慣例</b>：用名詞當資源（/orders）、方法表動作（GET 讀、POST 建、PUT 改、DELETE 刪）。",
+    "<b>狀態碼講真話</b>：建立成功 201、驗證失敗 400、找不到 404——別什麼都回 200 包錯誤。",
+    "<b>DTO 傳輸物件</b>：對外不要直接丟資料庫實體，DTO 隔一層，改資料庫不破壞合約。",
+    "<b>OpenAPI 文件</b>：框架自動產生 API 說明（.NET 10 支援 OpenAPI 3.1 + YAML），Swagger UI 可直接試打。",
+    "<b>版本管理</b>：/api/v1/orders 路徑版號最直白，舊版保留給還沒升級的客戶。",
+    "<b>錯誤格式統一</b>：ProblemDetails（RFC 9457）標準錯誤格式，前端好處理、文件好寫。"
+  ],
+  codeName:"Program.cs（OpenAPI）", lang:"csharp",
+  code:`var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllers();
+builder.Services.AddOpenApi();          // 內建 OpenAPI 產生器
+builder.Services.AddProblemDetails();   // 統一錯誤格式
+
+var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();   // /openapi/v1.json 取得文件
+}
+
+app.UseExceptionHandler();
+app.MapControllers();
+app.Run();
+
+// DTO：對外合約與資料庫實體分開
+public record OrderDto(int Id, string Customer,
+                       decimal Amount, string Status);`,
+  diagramTitle:"圖解：REST 資源設計",
+  diagram:[["GET /orders","列出訂單"],["GET /orders/5","讀 5 號訂單"],["POST /orders","建立新訂單"],["PUT /orders/5","更新 5 號"],["DELETE /orders/5","刪除 5 號"]],
+  mind:[["名詞資源","/orders"],["方法表動作","GET/POST/PUT"],["DTO 隔層","合約穩定"],["OpenAPI","自動菜單"]],
+  ask:"「為什麼不能把資料庫實體直接回傳？」答：會洩漏不該公開的欄位（密碼雜湊）、改資料庫就破壞 API 合約、還可能引發循環參照序列化錯誤。用 DTO 隔開。",
+  one:"API 是合約：菜單寫清楚、狀態碼講真話。" },
+
+{ id:17, cat:"維運", title:"SignalR 即時通訊與 gRPC", en:"SignalR & gRPC", tags:["進階","即時"],
+  analogy:"<b>比喻：</b>一般 HTTP 像寄信：一問一答。SignalR 像打電話：線路接通後雙方隨時能說話——聊天室、即時股價、協作編輯靠它。gRPC 則是公司內線專線：格式嚴謹、速度極快，給機器之間用。",
+  points:[
+    "<b>SignalR Hub</b>：伺服器端定義 Hub 類別，用戶端連上後雙向呼叫方法，像打電話一樣即時。",
+    "<b>傳輸自動降級</b>：優先 WebSocket，不支援就退 Server-Sent Events、再退 Long Polling，開發者無感。",
+    "<b>群組與個人推播</b>：Clients.All 全體廣播、Clients.Group 限定群組、Clients.User 指定個人。",
+    "<b>擴展要背板</b>：多台伺服器時用 Redis Backplane 同步訊息，不然 A 機的訊息傳不到 B 機的用戶。",
+    "<b>gRPC</b>：用 Protocol Buffers 定義合約、二進位傳輸、跑在 HTTP/2，微服務間通訊又快又省。",
+    "<b>怎麼選</b>：瀏覽器即時互動用 SignalR；服務對服務的高效能呼叫用 gRPC；公開 API 用 REST。"
+  ],
+  codeName:"ChatHub.cs", lang:"csharp",
+  code:`public class ChatHub : Hub
+{
+    // 用戶端呼叫這個方法送訊息
+    public async Task SendMessage(string user, string message)
+    {
+        // 廣播給所有連線中的用戶端
+        await Clients.All.SendAsync(
+            "ReceiveMessage", user, message);
+    }
+
+    public async Task JoinRoom(string room)
+    {
+        await Groups.AddToGroupAsync(Context.ConnectionId, room);
+        await Clients.Group(room).SendAsync(
+            "SystemNotice", Context.UserIdentifier + " 加入了房間");
+    }
+}
+
+// Program.cs 註冊
+builder.Services.AddSignalR();
+app.MapHub<ChatHub>("/chatHub");`,
+  diagramTitle:"圖解：三種通訊模式",
+  diagram:[["REST / HTTP","一問一答寄信"],["SignalR","雙向即時電話"],["gRPC","機器專線快送"],["WebSocket","SignalR 底層"],["Redis 背板","多機同步"]],
+  mind:[["Hub 中心","雙向呼叫"],["自動降級","傳輸無感"],["群組推播","精準送達"],["gRPC","服務間專線"]],
+  ask:"「SignalR 和 WebSocket 差在哪？」答：WebSocket 是底層協定，SignalR 是蓋在它上面的框架：自動重連、群組管理、降級備援都幫你做好，不用自己刻。",
+  one:"HTTP 寄信、SignalR 打電話、gRPC 走專線。" },
+
+{ id:18, cat:"維運", title:"快取與效能優化", en:"Caching & Performance", tags:["進階","效能"],
+  analogy:"<b>比喻：</b>小吃攤把招牌菜先做好放保溫箱：客人點了直接端，不用每份現炒。快取就是把算過的答案記住，下次直接給——代價是菜可能不夠新鮮（資料過期）。",
+  points:[
+    "<b>記憶體快取 IMemoryCache</b>：存在本機記憶體，最快；單機或可容忍不一致時用。",
+    "<b>分散式快取 IDistributedCache</b>：Redis 等外部儲存，多台伺服器共用一份快取。",
+    "<b>Output Cache</b>：直接快取整個回應，連程式都不跑；.NET 7 起內建，標籤失效管理方便。",
+    "<b>過期策略</b>：絕對過期（固定時間到就失效）與滑動過期（一直有人用就續命），通常搭配。",
+    "<b>快取失效最難</b>：「命名與快取失效是電腦科學兩大難題」——資料更新時記得清快取。",
+    "<b>Native AOT</b>：編譯成原生執行檔，啟動毫秒級、記憶體小，適合容器與無伺服器場景。"
+  ],
+  codeName:"ProductService.cs（快取）", lang:"csharp",
+  code:`public class ProductService(
+    IMemoryCache cache, AppDb db)
+{
+    public async Task<Product?> GetAsync(int id)
+    {
+        // 先查快取，命中直接回（快）
+        if (cache.TryGetValue("product:" + id,
+                out Product? cached))
+            return cached;
+
+        // 未命中才查資料庫（慢），然後記住答案
+        var product = await db.Products.FindAsync(id);
+        if (product is not null)
+        {
+            cache.Set("product:" + id, product,
+                new MemoryCacheEntryOptions()
+                    .SetAbsoluteExpiration(
+                        TimeSpan.FromMinutes(10))
+                    .SetSlidingExpiration(
+                        TimeSpan.FromMinutes(2)));
+        }
+        return product;
+    }
+}`,
+  diagramTitle:"圖解：快取查詢流程",
+  diagram:[["請求進來","先查快取"],["命中 HIT","直接回傳（快）"],["未命中 MISS","查資料庫（慢）"],["寫入快取","記住答案"],["過期失效","下次重新查"]],
+  mind:[["記憶體快取","本機最快"],["Redis","多機共用"],["過期策略","絕對+滑動"],["失效難題","更新要清"]],
+  ask:"「快取和資料庫不一致怎麼辦？」答：設定合理過期時間、更新資料時主動失效快取、關鍵資料不快取。快取本質是拿新鮮度換速度，要依業務容忍度取捨。",
+  one:"記住答案換速度，新鮮度是代價。" },
+
+{ id:19, cat:"維運", title:"背景服務與排程", en:"Background Services & Scheduling", tags:["進階"],
+  analogy:"<b>比喻：</b>店裡的夜班員工：客人（請求）不在的時候默默做事——寄信、產報表、清過期資料。網站負責接客，背景服務負責善後。",
+  points:[
+    "<b>BackgroundService</b>：繼承它寫 ExecuteAsync，程式啟動就跟著跑，關閉時優雅停止。",
+    "<b>典型工作</b>：寄送郵件佇列、定時產報表、同步外部資料、清理過期紀錄。",
+    "<b>Scoped 陷阱</b>：背景服務是 Singleton，要用 DbContext 必須自己建 Scope，別直接注入。",
+    "<b>佇列模式</b>：請求把工作丟進 Channel 佇列就回應，背景慢慢消化——寄信、轉檔都這樣做。",
+    "<b>排程套件</b>：複雜排程（每天凌晨 2 點、失敗重試、儀表板）用 Hangfire 或 Quartz.NET。",
+    "<b>取消權杖</b>：ExecuteAsync 的 stoppingToken 要尊重，程式關閉時把手邊工作收尾。"
+  ],
+  codeName:"CleanupService.cs", lang:"csharp",
+  code:`public class CleanupService(
+    IServiceScopeFactory scopeFactory,
+    ILogger<CleanupService> logger) : BackgroundService
+{
+    protected override async Task ExecuteAsync(
+        CancellationToken stoppingToken)
+    {
+        while (!stoppingToken.IsCancellationRequested)
+        {
+            // 背景服務是 Singleton，要自己開 Scope
+            using var scope = scopeFactory.CreateScope();
+            var db = scope.ServiceProvider
+                          .GetRequiredService<AppDb>();
+
+            var expired = await db.Sessions
+                .Where(s => s.ExpiresAt < DateTime.UtcNow)
+                .ExecuteDeleteAsync(stoppingToken);
+
+            logger.LogInformation("清除了 {Count} 筆過期工作階段", expired);
+            await Task.Delay(TimeSpan.FromHours(1), stoppingToken);
+        }
+    }
+}
+
+// 註冊
+builder.Services.AddHostedService<CleanupService>();`,
+  diagramTitle:"圖解：佇列式背景處理",
+  diagram:[["請求進來","丟工作進佇列"],["立即回應","用戶不用等"],["Channel 佇列","排隊等處理"],["背景服務","慢慢消化"],["完成通知","寄信/推播"]],
+  mind:[["BackgroundService","夜班員工"],["自己開 Scope","避開陷阱"],["佇列模式","先回應後做"],["Hangfire","排程儀表板"]],
+  ask:"「為什麼背景服務不能直接注入 DbContext？」答：背景服務活得跟程式一樣久（Singleton），DbContext 是 Scoped 且非執行緒安全，直接注入會變成 Captive Dependency，必須每次工作自己建 Scope。",
+  one:"接客歸網站、善後歸背景服務。" },
+
+{ id:20, cat:"維運", title:"測試、部署與 .NET Aspire", en:"Testing, Deployment & .NET Aspire", tags:["上線必備"],
+  analogy:"<b>比喻：</b>開分店的完整流程：先試吃驗收（測試）、把整間店打包成貨櫃（Docker）、運到新地點插電開業（部署）、總部儀表板監控每間分店（Aspire 觀測）。",
+  points:[
+    "<b>單元測試</b>：xUnit 測 Service 邏輯，DI 讓假物件（Mock）輕鬆替換真依賴。",
+    "<b>整合測試</b>：WebApplicationFactory 在記憶體裡啟動整個 app，用 HttpClient 真打 API 驗證。",
+    "<b>Docker 部署</b>：官方映像 mcr.microsoft.com/dotnet/aspnet，多階段建置讓映像小又安全。",
+    "<b>CI/CD</b>：GitHub Actions / Azure DevOps 自動建置、測試、部署，推程式就上線。",
+    "<b>.NET Aspire</b>：雲原生開發工具包：本機一鍵啟動 API+資料庫+快取，內建儀表板看紀錄與追蹤。",
+    "<b>觀測性三本柱</b>：Logs 紀錄、Metrics 指標、Traces 追蹤，OpenTelemetry 是統一標準。"
+  ],
+  codeName:"Dockerfile + 整合測試", lang:"dockerfile",
+  code:`# 多階段建置：SDK 編譯、Runtime 執行，映像最小化
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY . .
+RUN dotnet publish -c Release -o /app
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+COPY --from=build /app .
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "MyApp.dll"]
+
+# 整合測試（C#）：在記憶體啟動整個 app 真打 API
+# var factory = new WebApplicationFactory<Program>();
+# var client = factory.CreateClient();
+# var res = await client.GetAsync("/api/products");
+# Assert.Equal(HttpStatusCode.OK, res.StatusCode);`,
+  diagramTitle:"圖解：從程式碼到上線",
+  diagram:[["寫程式","本機開發"],["自動測試","單元+整合"],["Docker 打包","貨櫃化"],["CI/CD 部署","推碼即上線"],["Aspire 監控","紀錄與追蹤"]],
+  mind:[["xUnit","單元測試"],["整合測試","真打 API"],["Docker","打包貨櫃"],["Aspire","雲原生儀表"]],
+  ask:"「為什麼要用 Docker 部署？」答：環境一致（本機與正式同一個映像）、隔離乾淨、擴展容易（多開幾個容器）、配合雲端平台自動化。告別「我電腦上明明可以跑」。",
+  one:"測好、打包、自動部署、持續監控。" }
+];
+
+var FLASHCARDS = [
+  { cat:"基礎", q:"ASP.NET Core 和舊 ASP.NET 最大的三個差別？", a:"跨平台（Win/Linux/Mac）、開源（MIT）、模組化（NuGet 套件組裝）。舊版只能跑 Windows + IIS 且閉源。", chant:"口訣：跨台、開源、模組化" },
+  { cat:"基礎", q:"Program.cs 的兩大階段是什麼？分界線在哪？", a:"先註冊服務（builder.Services），再排管線掛端點（app.Use / Map）；分界線是 builder.Build()，之後不能再註冊服務。", chant:"口訣：先註冊、後排管、Build 是界線" },
+  { cat:"基礎", q:"Kestrel 是什麼？為什麼正式環境還要 Nginx？", a:"Kestrel 是內建的跨平台網頁伺服器，真正接 HTTP 連線。前面加 Nginx/IIS 當反向代理，負責憑證、負載平衡與防護。", chant:"口訣：Kestrel 接客、代理擋門" },
+  { cat:"管線", q:"Middleware 的洋蔥模型是什麼意思？", a:"請求依註冊順序一層層穿入，處理完再逆序穿出；每層都能在進出時加工，也能短路直接回應。", chant:"口訣：進去順著走、出來逆著走" },
+  { cat:"管線", q:"UseAuthentication 和 UseAuthorization 順序為何不能換？", a:"先確認你是誰（驗證），才能查你能做什麼（授權）。換了等於對匿名者查權限，全部被擋。", chant:"口訣：先驗身分、再查權限" },
+  { cat:"管線", q:"404 和 405 差在哪？", a:"404：路徑不存在，找不到資源。405：路徑存在但 HTTP 方法不對（例如只支援 GET 卻用 POST 打）。", chant:"口訣：404 沒這條路、405 方法錯" },
+  { cat:"管線", q:"DI 三種生命週期各活多久？", a:"Transient 每次取用都新建；Scoped 同一個請求共用一個；Singleton 整個程式只建一次。", chant:"口訣：暫時用完丟、範圍一請求、單例一輩子" },
+  { cat:"管線", q:"什麼是 Captive Dependency 陷阱？", a:"Singleton 服務注入了 Scoped 服務，把它抓著不放，Scoped 被迫活成 Singleton，造成資料串話與執行緒問題。", chant:"口訣：長命的別抓短命的" },
+  { cat:"呈現", q:"Minimal API 和 Controller 怎麼選？", a:"小服務、微服務、快速原型用 Minimal API；大型團隊、完整篩選器與慣例用 Controller。兩者可並存。", chant:"口訣：小吃攤 vs 正式餐廳" },
+  { cat:"呈現", q:"Blazor 四種渲染模式是什麼？", a:"Static SSR（伺服器出 HTML）、Interactive Server（SignalR 即時互動）、Interactive WebAssembly（瀏覽器跑 C#）、Auto（先 Server 後 WASM）。", chant:"口訣：靜、服、瀏、自" },
+  { cat:"呈現", q:"MVC 三個字母各負責什麼？", a:"Model 管資料與規則、View 管畫面呈現、Controller 居中協調接收請求並決定回應。", chant:"口訣：M 資料、V 畫面、C 協調" },
+  { cat:"資料", q:"設定來源衝突時誰贏？", a:"後載入的贏：appsettings.json → 環境專屬 JSON → User Secrets → 環境變數 → 命令列參數，越後面優先權越高。", chant:"口訣：後蓋先贏" },
+  { cat:"資料", q:"EF Core 的 N+1 問題是什麼？怎麼解？", a:"先查一筆清單（1 次），再迴圈逐筆查關聯（N 次），查詢爆炸。用 Include 一次 JOIN 撈齊。", chant:"口訣：Include 一次撈齊" },
+  { cat:"資料", q:"DbContext 的生命週期為什麼是 Scoped？", a:"它追蹤實體狀態且非執行緒安全；每請求一個用完即丟最安全，做成 Singleton 會資料串話甚至崩潰。", chant:"口訣：一請求一 DbContext" },
+  { cat:"安全", q:"401 和 403 差在哪？", a:"401 未驗證：沒表明身分或票證過期。403 禁止：知道你是誰，但權限不足不准進。", chant:"口訣：401 沒身分、403 沒權限" },
+  { cat:"安全", q:"Cookie 驗證和 JWT 怎麼選？", a:"同網站瀏覽器應用用 Cookie（自動帶送）；跨平台 API、手機 App 用 JWT（無狀態、好擴展）。", chant:"口訣：網站用 Cookie、API 用 JWT" },
+  { cat:"安全", q:"為什麼 API 不要直接回傳資料庫實體？", a:"會洩漏敏感欄位、改資料庫就破壞 API 合約、可能循環參照。用 DTO 隔一層，合約穩定。", chant:"口訣：DTO 隔層、合約不破" },
+  { cat:"維運", q:"SignalR 和一般 HTTP 差在哪？", a:"HTTP 一問一答像寄信；SignalR 建立持久連線雙向即時通訊像打電話，底層優先 WebSocket 並自動降級。", chant:"口訣：HTTP 寄信、SignalR 打電話" },
+  { cat:"維運", q:"快取的兩種過期策略？", a:"絕對過期：固定時間到就失效。滑動過期：一直有人用就續命。實務上常兩者搭配。", chant:"口訣：絕對定死、滑動續命" },
+  { cat:"維運", q:"背景服務為什麼不能直接注入 DbContext？", a:"背景服務是 Singleton 活得久，DbContext 是 Scoped 且非執行緒安全；要每次工作用 IServiceScopeFactory 自己開 Scope。", chant:"口訣：夜班員工自己開 Scope" }
+];
+
+var QUIZ = [
+  { cat:"基礎", q:"ASP.NET Core 相較舊 ASP.NET，最關鍵的改變是？", opts:["改用 JavaScript 撰寫","跨平台、開源、模組化重寫","只能部署在 Azure","取消了 C# 支援"], ans:1, exp:"Core 版從零重寫：Windows/Linux/Mac 都能跑、MIT 開源、NuGet 模組組裝。這是面試必答的三點。" },
+  { cat:"基礎", q:"目前最新的長期支援版（LTS）是？", opts:[".NET 6",".NET 8",".NET 10",".NET Framework 4.8"], ans:2, exp:".NET 10 於 2025 年 11 月發布，LTS 支援至 2028 年 11 月；.NET 8 也是 LTS 但較舊，選新專案用 10。" },
+  { cat:"基礎", q:"Program.cs 裡 builder.Build() 的意義是？", opts:["編譯程式","組裝完成，之後進入排管線階段，不能再註冊服務","啟動伺服器開始接客","建立資料庫"], ans:1, exp:"Build() 是分界線：之前註冊服務，之後排 Middleware 與掛端點；app.Run() 才是開始接客。" },
+  { cat:"管線", q:"Middleware 管線的執行順序是？", opts:["隨機","依註冊順序進入、逆序返回","由最後註冊的先執行","全部平行執行"], ans:1, exp:"洋蔥模型：請求順著註冊順序穿入，處理完逆序穿出，所以例外處理要放最外層。" },
+  { cat:"管線", q:"某個 Middleware 不呼叫 next 直接回應，這叫？", opts:["死結","短路（Short-circuit）","遞迴","快取失效"], ans:1, exp:"短路讓後面的層全部跳過，快取命中、未授權攔截、維護模式都靠這個機制。" },
+  { cat:"管線", q:"請求 GET /api/products/abc，但路由是 {id:int}，結果是？", opts:["id = 0","500 伺服器錯誤","比對失敗，回 404","自動轉成字串處理"], ans:2, exp:"型別約束不符視為路由不匹配，找不到其他端點就回 404，不會進到你的程式。" },
+  { cat:"管線", q:"路徑存在但 HTTP 方法不支援，回什麼狀態碼？", opts:["400","401","404","405"], ans:3, exp:"405 Method Not Allowed。404 是路徑不存在，兩者分清楚是 API 設計基本功。" },
+  { cat:"管線", q:"同一個請求內取用兩次，拿到同一個實例的是哪種生命週期？", opts:["Transient","Scoped","Singleton","以上皆非"], ans:1, exp:"Scoped 在同一請求內共用；Transient 每次新建；Singleton 跨請求也同一個。" },
+  { cat:"管線", q:"DbContext 預設註冊為哪種生命週期？為什麼？", opts:["Singleton，全域共用省資源","Transient，每次新建最乾淨","Scoped，每請求一個，避免狀態串話與執行緒問題","Static，不用註冊"], ans:2, exp:"DbContext 追蹤實體且非執行緒安全，Scoped 是官方建議；Singleton 是經典地雷。" },
+  { cat:"呈現", q:"Minimal API 的 MapGet 回傳一個物件時，框架會？", opts:["報錯，必須回字串","自動序列化成 JSON 回應","存進資料庫","轉成 HTML 頁面"], ans:1, exp:"回傳物件自動轉 JSON；需要控制狀態碼時用 Results.Ok / Results.NotFound。" },
+  { cat:"呈現", q:"Blazor Interactive Server 模式靠什麼即時更新畫面？", opts:["每秒重新整理頁面","SignalR 持久連線推送畫面差異","瀏覽器裡跑 .NET","iframe 輪詢"], ans:1, exp:"邏輯在伺服器，畫面差異經 SignalR 推送；WebAssembly 模式才是瀏覽器跑 .NET。" },
+  { cat:"呈現", q:"Razor Pages 的網址如何決定？", opts:["在 web.config 設定","檔案路徑即網址","隨機產生","由資料庫決定"], ans:1, exp:"Pages/Products/Index.cshtml 對應 /Products，頁面為中心、直覺好找。" },
+  { cat:"資料", q:"appsettings.json 與環境變數都有同一設定，誰贏？", opts:["appsettings.json","環境變數（後載入者）","先讀到的","程式會報錯"], ans:1, exp:"後蓋先贏：環境變數載入順序在 JSON 之後，所以部署時能用環境變數覆蓋。" },
+  { cat:"資料", q:"正式環境的資料庫密碼應該放哪？", opts:["appsettings.json 提交進 Git","寫死在程式碼","環境變數或 Key Vault 等密鑰管理","放在前端 JavaScript"], ans:2, exp:"機密永不入版控：開發用 User Secrets，正式用環境變數或雲端密鑰管理服務。" },
+  { cat:"資料", q:"EF Core 查詢關聯資料避免 N+1 的做法是？", opts:["加 AsNoTracking","用 Include 一次撈齊","把查詢寫在迴圈裡","關閉 Lazy Loading 就好"], ans:1, exp:"Include 產生 JOIN 一次撈齊；AsNoTracking 是省追蹤成本，解決的是不同問題。" },
+  { cat:"資料", q:"改了 EF Core 模型後，同步資料庫結構的機制叫？", opts:["Seed","Migration 遷移","Snapshot 備份","Trigger"], ans:1, exp:"Migration 產生版本化腳本，資料庫結構跟著程式版控走，團隊協作不打架。" },
+  { cat:"安全", q:"未登入存取 [Authorize] 端點，API 應回？", opts:["200","301","401","500"], ans:2, exp:"401 Unauthorized 表示未表明身分；登入了但權限不足才是 403 Forbidden。" },
+  { cat:"安全", q:"JWT 的特點是？", opts:["必須存在伺服器 session","自帶身分資訊與簽章，伺服器可無狀態驗證","只能用在瀏覽器","永不過期"], ans:1, exp:"JWT 三段式（Header.Payload.Signature），簽章防竄改，適合 API 與手機 App。" },
+  { cat:"安全", q:"[Authorize(Policy = \"VipOnly\")] 裡的 Policy 是？", opts:["資料庫政策","封裝好的授權規則，檢查 Claim 組合","防火牆規則","密碼政策"], ans:1, exp:"Policy 把複雜授權規則集中定義，端點只要掛名字，規則改一處全生效。" },
+  { cat:"安全", q:"REST 設計中，建立資源成功應回哪個狀態碼？", opts:["200 OK","201 Created","204 No Content","302 Found"], ans:1, exp:"201 Created 並在 Location 標頭給新資源網址，是 REST 慣例；200 是一般成功。" },
+  { cat:"維運", q:"SignalR 傳輸方式的優先順序是？", opts:["Long Polling → WebSocket","WebSocket → SSE → Long Polling 自動降級","只支援 WebSocket","Email 通知"], ans:1, exp:"優先 WebSocket，不支援自動降級，開發者不用處理相容性。" },
+  { cat:"維運", q:"多台伺服器部署 SignalR 時需要什麼？", opts:["每台各跑各的","Redis Backplane 同步訊息","關閉 WebSocket","改用 HTTP 輪詢"], ans:1, exp:"沒有背板，連到 A 機的用戶收不到 B 機廣播的訊息；Redis 是常見解法。" },
+  { cat:"維運", q:"滑動過期（Sliding Expiration）的意思是？", opts:["過期時間隨機","每次被存取就延長存活時間","永不過期","存取一次就失效"], ans:1, exp:"一直有人用的熱門資料續命，沒人用才淘汰；常與絕對過期搭配設上限。" },
+  { cat:"維運", q:"Native AOT 的主要好處是？", opts:["程式碼變短","編譯成原生執行檔，啟動快、記憶體小","自動產生文件","不用寫測試"], ans:1, exp:"AOT 適合容器與無伺服器場景，冷啟動從秒級降到毫秒級。" }
+];
+
+var QA = [
+  { q:"ASP.NET Core 和 ASP.NET 有什麼不同？", a:"三個關鍵字：<b>跨平台、開源、模組化</b>。舊版綁 Windows + IIS、閉源、全家桶；Core 版從零重寫，Linux/Docker 都能跑，MIT 開源，功能用 NuGet 套件組裝，效能也大幅提升。現在統一叫 .NET，最新 LTS 是 .NET 10。" },
+  { q:"Middleware 是什麼？順序為什麼重要？", a:"Middleware 是請求管線上的攔截器，<b>洋蔥模型</b>：順序穿入、逆序穿出。順序即邏輯——例外處理放最外層才接得住、驗證要在授權之前、靜態檔放前面省資源。排錯了功能就失效或出現安全漏洞。" },
+  { q:"DI 三種生命週期怎麼選？", a:"<b>Transient</b> 無狀態輕量工具，每次新建；<b>Scoped</b> 跟請求綁定（DbContext、使用者資訊），每請求一個；<b>Singleton</b> 全域共用且執行緒安全（快取、設定）。大忌是 Singleton 注入 Scoped 的 Captive Dependency。" },
+  { q:"Minimal API 和 Controller 怎麼選？", a:"小服務、微服務、快速原型用 <b>Minimal API</b>，幾行開張；大型團隊、需要完整 Filter 與慣例用 <b>Controller</b>。兩者同框架可並存，選型看專案規模與團隊習慣，不是誰取代誰。" },
+  { q:"Blazor Server 和 WebAssembly 差在哪？", a:"<b>Server</b> 邏輯在伺服器、SignalR 推畫面，載入快但斷線就停、吃伺服器連線；<b>WASM</b> 把 .NET 下載到瀏覽器跑，離線可用但首次載入大。企業內部系統多用 Server，公開網站考慮 WASM 或 Auto。" },
+  { q:"EF Core 會不會有效能問題？", a:"寫法正確時接近手寫 SQL。常見地雷是 <b>N+1 查詢</b>（用 Include 解）、撈過多欄位（用 Select 投影）、唯讀沒加 AsNoTracking、缺索引。極端場景可混用 Dapper 或原生 SQL，EF Core 本身不是瓶頸。" },
+  { q:"Authentication 和 Authorization 差在哪？", a:"<b>Authentication 驗證</b>回答「你是誰」（登入、票證）；<b>Authorization 授權</b>回答「你能做什麼」（角色、政策）。未驗證回 401，權限不足回 403。管線順序先驗證後授權，不能反。" },
+  { q:"Cookie 和 JWT 驗證怎麼選？", a:"同網站瀏覽器應用用 <b>Cookie</b>：自動帶送、HttpOnly 防竊取、框架防護成熟。跨平台 API、手機 App 用 <b>JWT</b>：無狀態、好水平擴展。選型看用戶端型態，不是哪個比較潮。" },
+  { q:"設定檔為什麼分環境？機密放哪？", a:"appsettings.json 放基礎值，appsettings.Production.json 覆蓋正式環境差異，<b>後載入者贏</b>。機密絕不入版控：開發用 User Secrets，正式用環境變數或 Key Vault。" },
+  { q:"快取用記憶體還是 Redis？", a:"單機或可容忍不一致用 <b>IMemoryCache</b>，最快最簡單；多機部署要共用快取、或快取要跨重啟存活，用 <b>Redis</b> 分散式快取。先想清楚一致性需求再選。" },
+  { q:"為什麼背景服務不能直接注入 DbContext？", a:"背景服務是 <b>Singleton</b> 活得久，DbContext 是 <b>Scoped</b> 且非執行緒安全，直接注入變成 Captive Dependency。正確做法：注入 IServiceScopeFactory，每次工作自己開 Scope 取 DbContext。" },
+  { q:"如何部署 ASP.NET Core 到正式環境？", a:"主流是 <b>Docker 容器化</b>：多階段建置映像、CI/CD 自動測試部署、前面放反向代理或雲端負載平衡、健康檢查端點監控。.NET Aspire 則把本機開發到雲端部署的觀測性一併打通。" }
+];
+
+var GLOSSARY = [
+  ["CLR",".NET 的虛擬機，執行中間碼、管記憶體與型別安全","翻譯機"],
+  ["JIT","即時編譯：執行當下把中間碼翻成機器碼","現翻現用"],
+  ["GC","垃圾回收，自動釋放沒人用的物件記憶體","自動掃地"],
+  ["Kestrel","內建跨平台網頁伺服器，真正接 HTTP 連線","門口接待"],
+  ["Middleware","管線攔截器，請求進出都會經過","安檢關卡"],
+  ["Pipeline","Middleware 串成的請求處理管線","洋蔥動線"],
+  ["Routing","依 URL 與方法找到處理者的機制","看門牌找人"],
+  ["Endpoint","路由的終點，一個可被呼叫的處理者","櫃檯窗口"],
+  ["Model Binding","把請求資料自動塞進參數物件","自動填表"],
+  ["DI 依賴注入","物件不自己建依賴，由容器配發","總務配工具"],
+  ["Transient","DI 生命週期：每次取用都新建","用完即丟"],
+  ["Scoped","DI 生命週期：同請求共用一個","一請求一命"],
+  ["Singleton","DI 生命週期：全程式只建一次","與程式同壽"],
+  ["DbContext","EF Core 與資料庫的連線窗口","資料庫窗口"],
+  ["ORM","物件關係對映，物件操作翻成 SQL","翻譯官"],
+  ["Migration","資料庫結構的版本化遷移腳本","結構版控"],
+  ["Claim","身分票證裡的單條資訊（部門、等級）","票證欄位"],
+  ["Policy","封裝好的授權規則，檢查 Claim 組合","權限規則包"],
+  ["JWT","自帶身分與簽章的 Token，API 常用","自帶通行證"],
+  ["DTO","對外傳輸用的資料物件，隔離資料庫實體","對外合約"],
+  ["OpenAPI","API 說明文件的標準格式，自動產生","自動菜單"],
+  ["SignalR","即時雙向通訊框架，底層 WebSocket","打電話"],
+  ["Hub","SignalR 的伺服器端通訊中心","總機"],
+  ["Native AOT","編譯成原生執行檔，啟動快記憶體小","預先烤好"]
+];
+
+/* ============================================================
+   工具函式
+   ============================================================ */
+function $(sel, root){ return (root || document).querySelector(sel); }
+function $all(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function scrollToId(id){
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior:"smooth", block:"start" });
+}
+function copyText(text, btn){
+  function done(){ if(btn){ var old = btn.textContent; btn.textContent = "已複製 ✓"; setTimeout(function(){ btn.textContent = old; }, 1600); } }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta); done();
+  }
+}
+
+/* ============================================================
+   整體心智圖（SVG 放射圖 + 手機卡片版）
+   ============================================================ */
+(function renderMindmap(){
+  var svg = $("#mindmapSvg");
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent){
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function text(parent, x, y, str, size, weight, fill, anchor){
+    var t = el("text", { x:x, y:y, "text-anchor":anchor || "middle",
+      "font-size":size, "font-weight":weight || 400,
+      "font-family":"'Noto Sans TC',sans-serif" }, parent);
+    t.style.fill = fill;
+    t.textContent = str;
+    return t;
+  }
+  function curve(x1,y1,x2,y2,color,width){
+    var mx = (x1 + x2) / 2;
+    var p = el("path", { d:"M"+x1+" "+y1+" C"+mx+" "+y1+", "+mx+" "+y2+", "+x2+" "+y2,
+      fill:"none", "stroke-width":width || 2.5, "stroke-linecap":"round", opacity:.75 }, svg);
+    p.style.stroke = color;
+    return p;
+  }
+  var CX = 620, CY = 390;
+  var branchY = [150, 390, 630];
+  // 先畫連接線（在節點底下）
+  MINDMAP.forEach(function(b, i){
+    var side = i < 3 ? -1 : 1;               // 前三支在左、後三支在右
+    var bx = CX + side * 285, by = branchY[i % 3];
+    curve(CX + side * 95, CY, bx - side * 82, by, b.color, 3.5);
+    b.nodes.forEach(function(n, j){
+      var lx = CX + side * 505, ly = by + (j - 1) * 78;
+      curve(bx + side * 82, by, lx - side * 98, ly, b.color, 2);
+    });
+  });
+  // 分支與葉節點
+  MINDMAP.forEach(function(b, i){
+    var side = i < 3 ? -1 : 1;
+    var bx = CX + side * 285, by = branchY[i % 3];
+    var g = el("g", {}, svg);
+    var r = el("rect", { x:bx-82, y:by-34, width:164, height:68, rx:16 }, g);
+    r.style.fill = "var(--surface2)"; r.style.stroke = b.color; r.setAttribute("stroke-width","2.5");
+    text(g, bx, by - 2, b.branch, 21, 900, "var(--ink)");
+    text(g, bx, by + 22, b.chant.split("：")[1] || b.chant, 12.5, 700, "var(--amber)");
+    b.nodes.forEach(function(n, j){
+      var lx = CX + side * 505, ly = by + (j - 1) * 78;
+      var ng = el("g", { cursor:"pointer", tabindex:"0", role:"button",
+        "aria-label":n.name + "，跳到模組 " + n.mod }, svg);
+      var nr = el("rect", { x:lx-98, y:ly-30, width:196, height:60, rx:13 }, ng);
+      nr.style.fill = "var(--surface)"; nr.style.stroke = b.color; nr.setAttribute("stroke-width","1.6");
+      text(ng, lx, ly - 2, n.name, 15.5, 800, "var(--ink)");
+      text(ng, lx, ly + 20, "口訣：" + n.chant, 12.5, 700, "var(--amber)");
+      function go(){ scrollToId("module-" + n.mod); }
+      ng.addEventListener("click", go);
+      ng.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } });
+      ng.addEventListener("mouseenter", function(){ nr.style.fill = "var(--surface3)"; });
+      ng.addEventListener("mouseleave", function(){ nr.style.fill = "var(--surface)"; });
+    });
+  });
+  // 中央節點（最後畫，壓在最上層）
+  var cg = el("g", {}, svg);
+  var cr = el("rect", { x:CX-98, y:CY-52, width:196, height:104, rx:22 }, cg);
+  cr.style.fill = "var(--brand-deep)"; cr.style.stroke = "var(--brand)"; cr.setAttribute("stroke-width","3");
+  text(cg, CX, CY - 14, "ASP.NET Core", 23, 900, "#ffffff");
+  text(cg, CX, CY + 14, "框架全覽", 19, 900, "#ffffff");
+  text(cg, CX, CY + 38, "基管呈資安維", 13, 700, "#ffc24d");
+
+  // 手機卡片版
+  var cards = $("#mindmapCards");
+  cards.innerHTML = MINDMAP.map(function(b){
+    var nodes = b.nodes.map(function(n){
+      return '<button class="mm-node" data-mod="' + n.mod + '"><span>' + esc(n.name) +
+        '</span><span class="chant-sm">口訣：' + esc(n.chant) + '</span></button>';
+    }).join("");
+    return '<div class="mm-card"><h4>' + esc(b.branch) + '</h4><div class="chant">' +
+      esc(b.chant) + '</div>' + nodes + '</div>';
+  }).join("");
+  $all(".mm-node", cards).forEach(function(btn){
+    btn.addEventListener("click", function(){ scrollToId("module-" + btn.getAttribute("data-mod")); });
+  });
+})();
+
+/* ============================================================
+   20 模組渲染 + 搜尋篩選
+   ============================================================ */
+(function renderModules(){
+  var list = $("#moduleList");
+  list.innerHTML = MODULES.map(function(m){
+    var points = m.points.map(function(p){ return "<li>" + p + "</li>"; }).join("");
+    var flow = m.diagram.map(function(d, i){
+      var arrow = i < m.diagram.length - 1 ? '<span class="arrow" aria-hidden="true">→</span>' : "";
+      return '<div class="box"><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span></div>' + arrow;
+    }).join("");
+    var mini = m.mind.map(function(n){
+      return '<div class="mini-node"><b>' + esc(n[0]) + '</b><span>口訣：' + esc(n[1]) + '</span></div>';
+    }).join("");
+    var tags = m.tags.map(function(t, i){
+      var cls = ["tag cy","tag am","tag te","tag ro"][i % 4];
+      return '<span class="' + cls + '">' + esc(t) + '</span>';
+    }).join("");
+    return '<article class="module" id="module-' + m.id + '" data-cat="' + m.cat + '">' +
+      '<div class="mod-head"><div class="left">' +
+        '<div class="mod-num">' + (m.id < 10 ? "0" + m.id : m.id) + '</div>' +
+        '<div><div class="en">' + esc(m.en) + '</div><h3>' + esc(m.title) + '</h3></div>' +
+      '</div><div class="tags"><span class="tag">' + m.cat + '</span>' + tags + '</div></div>' +
+      '<div class="analogy">' + m.analogy + '</div>' +
+      '<div class="mod-cols"><div><h5>重點條列</h5><ul class="points">' + points + '</ul></div>' +
+      '<div><h5>程式範例</h5><div class="code-block"><div class="bar"><span class="fname">' + esc(m.codeName) +
+        '</span><button class="copy-btn" data-copy="' + m.id + '">複製</button></div>' +
+        '<pre><code class="language-' + m.lang + '" data-code="' + m.id + '"></code></pre></div></div></div>' +
+      '<div class="diagram"><h5>' + esc(m.diagramTitle) + '</h5><div class="flow">' + flow + '</div></div>' +
+      '<div class="mini-mm"><h5>本章心智圖（節點口訣）</h5><div class="mini-mm-grid">' + mini + '</div></div>' +
+      '<div class="mod-foot">' +
+        '<div class="ask-box"><b>常被問：</b>' + m.ask + '</div>' +
+        '<div class="oneline"><b>一句話速記：</b>' + m.one + '</div>' +
+      '</div></article>';
+  }).join("");
+
+  // 程式碼用 textContent 注入，避免 HTML 轉義問題
+  MODULES.forEach(function(m){
+    var codeEl = $('code[data-code="' + m.id + '"]', list);
+    if (codeEl) codeEl.textContent = m.code;
+  });
+  $all("[data-copy]", list).forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var m = MODULES.filter(function(x){ return x.id === +btn.getAttribute("data-copy"); })[0];
+      if (m) copyText(m.code, btn);
+    });
+  });
+  if (window.hljs){
+    $all("pre code", list).forEach(function(c){ try { hljs.highlightElement(c); } catch(e){} });
+  }
+
+  // 搜尋 + 分類篩選
+  var searchInput = $("#modSearch"), countEl = $("#modCount"), noRes = $("#modNoResult");
+  var activeCat = "all";
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    MODULES.forEach(function(m){
+      var el = $("#module-" + m.id);
+      var hay = (m.title + " " + m.en + " " + m.cat + " " + m.tags.join(" ") + " " +
+        m.points.join(" ") + " " + m.ask + " " + m.one).toLowerCase();
+      var ok = (activeCat === "all" || m.cat === activeCat) && (!q || hay.indexOf(q) !== -1);
+      el.classList.toggle("hidden", !ok);
+      if (ok) shown++;
+    });
+    countEl.textContent = "顯示 " + shown + " / 20 個模組";
+    noRes.style.display = shown === 0 ? "block" : "none";
+  }
+  searchInput.addEventListener("input", applyFilter);
+  $all(".chip-btn[data-cat]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      activeCat = btn.getAttribute("data-cat");
+      $all(".chip-btn[data-cat]").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      applyFilter();
+    });
+  });
+  applyFilter();
+})();
+
+/* ============================================================
+   面試問答 + 名詞表
+   ============================================================ */
+(function renderQA(){
+  $("#qaList").innerHTML = QA.map(function(item, i){
+    return '<details class="qa"><summary><span class="qmark">Q' + (i + 1) + '</span>' +
+      esc(item.q) + '</summary><div class="ans">' + item.a + '</div></details>';
+  }).join("");
+})();
+
+(function renderGlossary(){
+  var table = $("#glossTable");
+  var rows = GLOSSARY.map(function(g){
+    return '<tr data-hay="' + esc((g[0] + " " + g[1] + " " + g[2]).toLowerCase()) + '">' +
+      '<td><b>' + esc(g[0]) + '</b></td><td>' + esc(g[1]) + '</td>' +
+      '<td style="color:var(--amber);font-weight:700;white-space:nowrap">' + esc(g[2]) + '</td></tr>';
+  }).join("");
+  table.insertAdjacentHTML("beforeend", rows);
+  $("#glossSearch").addEventListener("input", function(){
+    var q = this.value.trim().toLowerCase();
+    $all("tr[data-hay]", table).forEach(function(tr){
+      tr.style.display = (!q || tr.getAttribute("data-hay").indexOf(q) !== -1) ? "" : "none";
+    });
+  });
+})();
+
+/* ============================================================
+   實作台 1：Middleware 管線模擬
+   ============================================================ */
+(function labPipeline(){
+  var stages = [
+    { key:"exception", name:"例外處理", on:true,  fixed:false },
+    { key:"https",     name:"HTTPS 轉址", on:true,  fixed:false },
+    { key:"maint",     name:"維護模式", on:false, fixed:false },
+    { key:"static",    name:"靜態檔案", on:true,  fixed:false },
+    { key:"routing",   name:"路由", on:true,  fixed:true },
+    { key:"authn",     name:"身分驗證", on:true,  fixed:false },
+    { key:"authz",     name:"授權檢查", on:true,  fixed:false },
+    { key:"cache",     name:"輸出快取", on:false, fixed:false },
+    { key:"endpoint",  name:"端點處理", on:true,  fixed:true }
+  ];
+  var togglesEl = $("#pipeToggles"), vizEl = $("#pipeViz"), consoleEl = $("#pipeConsole");
+  var requestCount = 0, busy = false;
+
+  function renderToggles(){
+    togglesEl.innerHTML = stages.filter(function(s){ return !s.fixed; }).map(function(s){
+      return '<button class="tgl" data-key="' + s.key + '" aria-pressed="' + s.on + '">' +
+        (s.on ? "✓ " : "") + s.name + '</button>';
+    }).join("");
+    $all(".tgl", togglesEl).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var s = stages.filter(function(x){ return x.key === btn.getAttribute("data-key"); })[0];
+        s.on = !s.on;
+        renderToggles(); renderViz();
+      });
+    });
+  }
+  function renderViz(){
+    vizEl.innerHTML = stages.map(function(s, i){
+      var arrow = i < stages.length - 1 ? '<span class="pipe-arrow">→</span>' : "";
+      return '<span class="pipe-stage' + (s.on ? "" : " off") + '" data-stage="' + s.key + '">' +
+        s.name + '</span>' + arrow;
+    }).join("");
+  }
+  function stageEl(key){ return $('.pipe-stage[data-stage="' + key + '"]', vizEl); }
+  function log(html){ consoleEl.innerHTML += html + "\n"; consoleEl.scrollTop = consoleEl.scrollHeight; }
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function isOn(key){ return stages.filter(function(s){ return s.key === key; })[0].on; }
+
+  function send(loggedIn){
+    if (busy) return;
+    busy = true;
+    requestCount++;
+    if (requestCount === 1) consoleEl.innerHTML = "";
+    var indent = 0;
+    function pad(){ return new Array(indent + 1).join("  "); }
+    log('<span class="dim">── 第 ' + requestCount + ' 次請求 GET /api/orders' +
+        (loggedIn ? "（帶 Token）" : "（未登入）") + ' ──</span>');
+
+    var chain = Promise.resolve();
+    var blockedAt = null, status = 200, note = "";
+
+    stages.forEach(function(s){
+      chain = chain.then(function(){
+        if (blockedAt) return;
+        var el = stageEl(s.key);
+        if (!s.on){
+          log(pad() + '<span class="dim">⊘ ' + s.name + '（未啟用，跳過）</span>');
+          return;
+        }
+        el.classList.add("active");
+        log(pad() + '<span class="in">→ 進入 ' + s.name + '</span>');
+        indent++;
+        return wait(260).then(function(){
+          if (s.key === "maint"){
+            blockedAt = s; status = 503; note = "維護模式短路：直接回 503，後面全部跳過";
+          } else if (s.key === "static"){
+            log(pad() + '<span class="dim">/api/orders 不是靜態檔，放行</span>');
+          } else if (s.key === "routing"){
+            log(pad() + '<span class="dim">比對到端點 OrdersController.GetAll</span>');
+          } else if (s.key === "authn"){
+            if (loggedIn) log(pad() + '<span class="dim">Token 有效，身分：BB（角色 User）</span>');
+            else log(pad() + '<span class="warn">沒有 Token，身分為匿名</span>');
+          } else if (s.key === "authz"){
+            if (!isOn("authn") && !loggedIn){
+              log(pad() + '<span class="warn">沒驗證就查授權：不知道你是誰，照樣擋下</span>');
+              blockedAt = s; status = 401; note = "順序教訓：授權需要驗證先建立身分";
+            } else if (!loggedIn){
+              blockedAt = s; status = 401; note = "未登入存取受保護端點，回 401";
+            } else {
+              log(pad() + '<span class="dim">權限足夠，放行</span>');
+            }
+          } else if (s.key === "cache"){
+            if (requestCount > 1 && loggedIn){
+              blockedAt = s; status = 200; note = "快取命中！直接回上次的答案，端點不用跑";
+            } else {
+              log(pad() + '<span class="dim">快取未命中，繼續往下（回程時存入）</span>');
+            }
+          } else if (s.key === "endpoint"){
+            log(pad() + '<span class="dim">查詢資料庫，組裝訂單清單…</span>');
+          }
+          if (blockedAt === s) el.classList.add("blocked");
+        });
+      });
+    });
+
+    chain.then(function(){
+      // 逆序穿出（洋蔥返回）
+      var passed = stages.filter(function(s){ return s.on; });
+      if (blockedAt){
+        var idx = passed.indexOf(blockedAt);
+        passed = passed.slice(0, idx + 1);
+      }
+      var outChain = Promise.resolve();
+      passed.slice().reverse().forEach(function(s){
+        outChain = outChain.then(function(){
+          indent = Math.max(0, indent - 1);
+          var extra = "";
+          if (s.key === "cache" && !blockedAt && loggedIn) extra = "（把回應存入快取）";
+          log(pad() + '<span class="out">← 離開 ' + s.name + extra + '</span>');
+          var el = stageEl(s.key);
+          if (el) el.classList.remove("active");
+          return wait(170);
+        });
+      });
+      return outChain;
+    }).then(function(){
+      var cls = status === 200 ? "out" : "err";
+      log('<span class="' + cls + '">✔ 回應 ' + status + (note ? " — " + note : " — 訂單清單 JSON") + '</span>\n');
+      $all(".pipe-stage", vizEl).forEach(function(el){ el.classList.remove("active","blocked"); });
+      busy = false;
+    });
+  }
+
+  $("#pipeSend").addEventListener("click", function(){ send(true); });
+  $("#pipeSendAnon").addEventListener("click", function(){ send(false); });
+  $("#pipeClear").addEventListener("click", function(){
+    consoleEl.innerHTML = '<span class="dim">// 紀錄已清空，再送一次請求試試…</span>';
+    requestCount = 0;
+  });
+  renderToggles(); renderViz();
+})();
+
+/* ============================================================
+   實作台 2：路由比對器
+   ============================================================ */
+(function labRouting(){
+  var routes = [
+    { method:"GET",    tpl:"/api/products",              handler:"Products.GetAll" },
+    { method:"GET",    tpl:"/api/products/featured",     handler:"Products.GetFeatured" },
+    { method:"GET",    tpl:"/api/products/{id:int}",     handler:"Products.GetById" },
+    { method:"GET",    tpl:"/api/products/{name:alpha}", handler:"Products.GetByName" },
+    { method:"POST",   tpl:"/api/products",              handler:"Products.Create" },
+    { method:"PUT",    tpl:"/api/products/{id:int}",     handler:"Products.Update" },
+    { method:"DELETE", tpl:"/api/products/{id:int}",     handler:"Products.Delete" },
+    { method:"GET",    tpl:"/api/orders/{id:int}/items", handler:"Orders.GetItems" },
+    { method:"GET",    tpl:"/files/{*path}",             handler:"Files.Download" }
+  ];
+  var table = $("#routeTable"), result = $("#routeResult");
+
+  function renderTable(results){
+    var html = "<tr><th>方法</th><th>路由範本</th><th>處理者</th><th>結果</th></tr>";
+    routes.forEach(function(r, i){
+      var res = results ? results[i] : "";
+      var style = res.indexOf("✓") === 0 ? ' style="color:var(--teal);font-weight:800"' :
+                  res.indexOf("405") !== -1 ? ' style="color:var(--amber);font-weight:800"' :
+                  ' style="color:var(--faint)"';
+      html += "<tr><td class='mono'>" + r.method + "</td><td class='mono'>" + esc(r.tpl) +
+        "</td><td class='mono'>" + r.handler + "</td><td" + style + ">" + esc(res) + "</td></tr>";
+    });
+    table.innerHTML = html;
+  }
+
+  function matchTemplate(tpl, path){
+    var tSegs = tpl.split("/").filter(Boolean);
+    var pSegs = path.split("/").filter(Boolean);
+    var params = {};
+    for (var i = 0; i < tSegs.length; i++){
+      var t = tSegs[i];
+      if (t.indexOf("{*") === 0){
+        params[t.slice(2, -1)] = pSegs.slice(i).join("/");
+        return params;
+      }
+      if (i >= pSegs.length) return null;
+      var p = pSegs[i];
+      if (t.charAt(0) === "{"){
+        var inner = t.slice(1, -1), parts = inner.split(":");
+        var name = parts[0], constraint = parts[1];
+        if (constraint === "int" && !/^-?\d+$/.test(p)) return null;
+        if (constraint === "alpha" && !/^[A-Za-z]+$/.test(p)) return null;
+        params[name] = p;
+      } else if (t.toLowerCase() !== p.toLowerCase()){
+        return null;
+      }
+    }
+    return pSegs.length === tSegs.length ? params : null;
+  }
+
+  function specificity(tpl){
+    // 越具體（靜態段越多）優先，與框架排序原則一致
+    return tpl.split("/").filter(Boolean).reduce(function(score, seg){
+      if (seg.indexOf("{*") === 0) return score + 0;
+      if (seg.charAt(0) === "{") return score + (seg.indexOf(":") !== -1 ? 2 : 1);
+      return score + 3;
+    }, 0);
+  }
+
+  function doMatch(){
+    var method = $("#routeMethod").value;
+    var path = $("#routePath").value.trim() || "/";
+    if (path.charAt(0) !== "/") path = "/" + path;
+    path = path.split("?")[0];
+
+    var pathMatches = [], fullMatches = [];
+    routes.forEach(function(r, i){
+      var params = matchTemplate(r.tpl, path);
+      if (params){
+        pathMatches.push(i);
+        if (r.method === method) fullMatches.push({ i:i, params:params, score:specificity(r.tpl) });
+      }
+    });
+
+    var results = routes.map(function(){ return "—"; });
+    if (fullMatches.length){
+      fullMatches.sort(function(a, b){ return b.score - a.score; });
+      var winner = fullMatches[0];
+      results[winner.i] = "✓ 命中";
+      fullMatches.slice(1).forEach(function(m){ results[m.i] = "也符合但較不具體"; });
+      pathMatches.forEach(function(i){
+        if (results[i] === "—") results[i] = "路徑符合、方法不同";
+      });
+      var paramStr = Object.keys(winner.params).map(function(k){
+        return k + " = \"" + winner.params[k] + "\"";
+      }).join("，");
+      result.className = "result-banner ok";
+      result.textContent = "✓ 200 命中 " + routes[winner.i].handler +
+        (paramStr ? "，參數：" + paramStr : "，無參數") +
+        (fullMatches.length > 1 ? "（多條符合時，越具體的範本優先）" : "");
+    } else if (pathMatches.length){
+      pathMatches.forEach(function(i){ results[i] = "405 方法不符"; });
+      var allowed = pathMatches.map(function(i){ return routes[i].method; }).join("、");
+      result.className = "result-banner no";
+      result.textContent = "✗ 405 Method Not Allowed：路徑存在，但只支援 " + allowed + "，你用了 " + method + "。";
+    } else {
+      result.className = "result-banner no";
+      result.textContent = "✗ 404 Not Found：沒有任何路由範本符合 " + path + "（注意 {id:int} 只吃數字）。";
+    }
+    renderTable(results);
+  }
+
+  var presets = [
+    ["GET","/api/products/42"], ["GET","/api/products/featured"],
+    ["GET","/api/products/apple"], ["POST","/api/products/42"],
+    ["GET","/files/docs/2026/report.pdf"], ["GET","/api/unknown"]
+  ];
+  $("#routePresets").innerHTML = presets.map(function(p, i){
+    return '<button class="tgl" data-preset="' + i + '">' + p[0] + " " + p[1] + '</button>';
+  }).join("");
+  $all("[data-preset]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var p = presets[+btn.getAttribute("data-preset")];
+      $("#routeMethod").value = p[0];
+      $("#routePath").value = p[1];
+      doMatch();
+    });
+  });
+  $("#routeGo").addEventListener("click", doMatch);
+  $("#routePath").addEventListener("keydown", function(e){ if (e.key === "Enter") doMatch(); });
+  renderTable(null);
+})();
+
+/* ============================================================
+   實作台 3：DI 生命週期模擬
+   ============================================================ */
+(function labDI(){
+  var counters = { transient:0, scoped:0, singleton:0 };
+  var singletonId = null;
+  var consoleEl = $("#diConsole");
+
+  function chip(id){ return '<span class="inst-id">#' + id + '</span>'; }
+  function run(){
+    var cols = { transient:[], scoped:[], singleton:[] };
+    var lines = [];
+    for (var req = 1; req <= 2; req++){
+      counters.scoped++;
+      var scopedId = counters.scoped;
+      if (singletonId === null){ counters.singleton++; singletonId = counters.singleton; }
+      lines.push('<span class="in">── 請求 ' + req + ' 開始 ──</span>');
+      for (var take = 1; take <= 2; take++){
+        counters.transient++;
+        cols.transient.push("請求" + req + "取用" + take + " " + chip(counters.transient));
+        cols.scoped.push("請求" + req + "取用" + take + " " + chip(scopedId));
+        cols.singleton.push("請求" + req + "取用" + take + " " + chip(singletonId));
+        lines.push("  取用第 " + take + " 次 → Transient #" + counters.transient +
+          "、Scoped #" + scopedId + "、Singleton #" + singletonId);
+      }
+      lines.push('<span class="dim">── 請求 ' + req + ' 結束，Scoped #' + scopedId + ' 被回收 ──</span>');
+    }
+    $("#diTransient").innerHTML = cols.transient.join("<br>");
+    $("#diScoped").innerHTML = cols.scoped.join("<br>");
+    $("#diSingleton").innerHTML = cols.singleton.join("<br>");
+    lines.push('<span class="out">結論：Transient 每次都新、Scoped 同請求共用、Singleton 永遠同一個。</span>');
+    consoleEl.innerHTML = lines.join("\n");
+  }
+  $("#diRun").addEventListener("click", run);
+  $("#diReset").addEventListener("click", function(){
+    counters = { transient:0, scoped:0, singleton:0 };
+    singletonId = null;
+    $("#diTransient").textContent = "—";
+    $("#diScoped").textContent = "—";
+    $("#diSingleton").textContent = "—";
+    consoleEl.innerHTML = '<span class="dim">// 程式已重啟，Singleton 也會重新建立。再模擬一次看看…</span>';
+  });
+})();
+
+/* ============================================================
+   實作台 4：HTTP 狀態碼圖鑑
+   ============================================================ */
+(function labStatus(){
+  var codes = [
+    [200,"OK","成功，標準回應","return Ok(data);"],
+    [201,"Created","建立成功，附新資源網址","return CreatedAtAction(...);"],
+    [204,"No Content","成功但沒內容，刪除常用","return NoContent();"],
+    [301,"Moved Permanently","永久轉址，搜尋引擎會更新索引","return RedirectPermanent(url);"],
+    [302,"Found","暫時轉址，登入後跳轉常用","return Redirect(url);"],
+    [304,"Not Modified","內容沒變，用瀏覽器快取就好","ETag 機制自動處理"],
+    [400,"Bad Request","請求格式或驗證錯誤","return BadRequest(errors);"],
+    [401,"Unauthorized","未表明身分，要先登入","return Unauthorized();"],
+    [403,"Forbidden","知道你是誰，但權限不足","return Forbid();"],
+    [404,"Not Found","資源或路由不存在","return NotFound();"],
+    [405,"Method Not Allowed","路徑對、HTTP 方法錯","路由系統自動回應"],
+    [409,"Conflict","狀態衝突，如重複建立","return Conflict();"],
+    [422,"Unprocessable Entity","格式對但語意錯，驗證失敗","return UnprocessableEntity();"],
+    [429,"Too Many Requests","請求太頻繁，被限流","Rate Limiting 中介軟體"],
+    [500,"Internal Server Error","伺服器內部錯誤，程式出包","例外處理中介軟體攔截"],
+    [502,"Bad Gateway","反向代理連不到後端","Nginx / 閘道層回應"],
+    [503,"Service Unavailable","服務暫時不可用，維護或過載","維護模式 Middleware"],
+    [504,"Gateway Timeout","後端回應太久，閘道逾時","檢查慢查詢與外部 API"]
+  ];
+  var grid = $("#statusGrid"), detail = $("#statusDetail");
+  function render(filter){
+    grid.innerHTML = codes.filter(function(c){
+      return filter === "all" || String(c[0]).charAt(0) === filter;
+    }).map(function(c){
+      return '<button class="status-cell" data-code="' + c[0] + '">' +
+        '<span class="code-num s' + String(c[0]).charAt(0) + '">' + c[0] + '</span><br>' +
+        '<span class="code-name">' + c[1] + '</span></button>';
+    }).join("");
+    $all(".status-cell", grid).forEach(function(cell){
+      cell.addEventListener("click", function(){
+        var c = codes.filter(function(x){ return x[0] === +cell.getAttribute("data-code"); })[0];
+        detail.className = "result-banner " + (c[0] < 400 ? "ok" : "no");
+        detail.innerHTML = "<b>" + c[0] + " " + c[1] + "</b>：" + c[2] +
+          "　<span class='mono' style='font-size:13.5px'>" + esc(c[3]) + "</span>";
+      });
+    });
+  }
+  $all("#statusFilters .tgl").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      $all("#statusFilters .tgl").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      render(btn.getAttribute("data-f"));
+    });
+  });
+  render("all");
+})();
+
+/* ============================================================
+   實作台 5：設定優先順序模擬
+   ============================================================ */
+(function labConfig(){
+  var env = "Development", useEnvVar = false, useCmd = false;
+  var layersEl = $("#cfgLayers"), resultEl = $("#cfgResult");
+
+  function render(){
+    var layers = [
+      { src:"1. appsettings.json", val:"Server=base-db;Database=Shop", active:true },
+      { src:"2. appsettings." + env + ".json",
+        val: env === "Production" ? "Server=prod-db;Database=Shop" : "Server=dev-db;Database=ShopDev",
+        active:true },
+      { src:"3. User Secrets（開發機密）",
+        val: env === "Development" ? "Server=localhost;Database=ShopDev;User=dev" : "（正式環境不載入）",
+        active: env === "Development" },
+      { src:"4. 環境變數 ConnectionStrings__Default",
+        val: useEnvVar ? "Server=cloud-db;Database=Shop;Encrypt=true" : "（未設定）",
+        active: useEnvVar },
+      { src:"5. 命令列參數 --ConnectionStrings:Default",
+        val: useCmd ? "Server=emergency-db;Database=Shop" : "（未傳入）",
+        active: useCmd }
+    ];
+    var winner = -1;
+    layers.forEach(function(l, i){ if (l.active) winner = i; });
+    layersEl.innerHTML = layers.map(function(l, i){
+      return '<div class="cfg-layer' + (i === winner ? " winner" : "") + '">' +
+        '<span class="src">' + esc(l.src) + '</span>' +
+        '<span class="val">' + esc(l.val) + '</span>' +
+        (i === winner ? '<span class="tag te">最終生效</span>' : "") + '</div>';
+    }).join("");
+    resultEl.textContent = "程式讀到的連線字串：" + layers[winner].val +
+      "（來自「" + layers[winner].src.replace(/^\d+\.\s*/, "") + "」，因為後載入者蓋掉先載入者）";
+  }
+  $all("#cfgEnv .tgl[data-env]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      env = btn.getAttribute("data-env");
+      $all("#cfgEnv .tgl[data-env]").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      render();
+    });
+  });
+  $("#cfgEnvVar").addEventListener("click", function(){
+    useEnvVar = !useEnvVar;
+    this.setAttribute("aria-pressed", String(useEnvVar));
+    render();
+  });
+  $("#cfgCmd").addEventListener("click", function(){
+    useCmd = !useCmd;
+    this.setAttribute("aria-pressed", String(useCmd));
+    render();
+  });
+  render();
+})();
+
+/* ============================================================
+   實作台 6：記憶體快取模擬
+   ============================================================ */
+(function labCache(){
+  var products = [
+    { id:1, name:"機械鍵盤", price:2490 },
+    { id:2, name:"27 吋螢幕", price:8990 },
+    { id:3, name:"人體工學椅", price:12900 },
+    { id:4, name:"降噪耳機", price:7490 }
+  ];
+  var TTL = 8000;
+  var cache = {};   // id -> { product, expiresAt }
+  var hit = 0, miss = 0, saved = 0;
+  var itemsEl = $("#cacheItems"), consoleEl = $("#cacheConsole");
+  var timers = {};
+
+  function renderItems(){
+    itemsEl.innerHTML = products.map(function(p){
+      var entry = cache[p.id];
+      var remain = entry ? Math.max(0, Math.ceil((entry.expiresAt - Date.now()) / 1000)) : 0;
+      var label = entry && remain > 0 ? "（快取中 " + remain + "s）" : "";
+      return '<button class="tgl" data-pid="' + p.id + '" aria-pressed="' +
+        Boolean(entry && remain > 0) + '">查商品：' + p.name + label + '</button>';
+    }).join("");
+    $all("[data-pid]", itemsEl).forEach(function(btn){
+      btn.addEventListener("click", function(){ query(+btn.getAttribute("data-pid")); });
+    });
+  }
+  function renderStats(){
+    $("#cacheHit").textContent = hit;
+    $("#cacheMiss").textContent = miss;
+    $("#cacheRate").textContent = (hit + miss) === 0 ? "—" :
+      Math.round(hit / (hit + miss) * 100) + "%";
+    $("#cacheSaved").textContent = saved + " ms";
+  }
+  function log(html){
+    if (hit + miss <= 1 && consoleEl.textContent.indexOf("點上方") !== -1) consoleEl.innerHTML = "";
+    consoleEl.innerHTML += html + "\n";
+    consoleEl.scrollTop = consoleEl.scrollHeight;
+  }
+  function query(id){
+    var p = products.filter(function(x){ return x.id === id; })[0];
+    var entry = cache[id];
+    if (entry && entry.expiresAt > Date.now()){
+      hit++; saved += 238;
+      log('<span class="out">⚡ HIT</span> ' + p.name + " NT$" + p.price +
+        " — 從快取回傳，耗時 2ms（省下查資料庫的 240ms）");
+      renderItems(); renderStats();
+      return;
+    }
+    miss++;
+    log('<span class="warn">🐢 MISS</span> ' + p.name + " — 快取沒有，查資料庫中…");
+    renderStats();
+    setTimeout(function(){
+      cache[id] = { product:p, expiresAt:Date.now() + TTL };
+      log('<span class="in">↳ 查到 ' + p.name + " NT$" + p.price +
+        "，耗時 240ms，已存入快取（8 秒後過期）</span>");
+      renderItems(); renderStats();
+      clearInterval(timers[id]);
+      timers[id] = setInterval(function(){
+        if (!cache[id] || cache[id].expiresAt <= Date.now()){
+          clearInterval(timers[id]);
+          delete cache[id];
+          log('<span class="dim">⌛ ' + p.name + ' 的快取已過期，下次查詢要重查資料庫</span>');
+        }
+        renderItems();
+      }, 1000);
+    }, 480);
+  }
+  $("#cacheClear").addEventListener("click", function(){
+    cache = {}; hit = 0; miss = 0; saved = 0;
+    Object.keys(timers).forEach(function(k){ clearInterval(timers[k]); });
+    timers = {};
+    consoleEl.innerHTML = '<span class="dim">// 快取與統計已清空，重新體驗一次冷啟動…</span>';
+    renderItems(); renderStats();
+  });
+  renderItems(); renderStats();
+})();
+
+/* ============================================================
+   實作台 7：Program.cs 產生器
+   ============================================================ */
+(function labGenerator(){
+  var features = [
+    { key:"controllers", name:"Controllers（MVC API）", on:true },
+    { key:"minimal",     name:"Minimal API 端點", on:false },
+    { key:"efcore",      name:"EF Core 資料庫", on:true },
+    { key:"jwt",         name:"JWT 身分驗證", on:false },
+    { key:"swagger",     name:"OpenAPI 文件", on:true },
+    { key:"signalr",     name:"SignalR 即時通訊", on:false },
+    { key:"cache",       name:"記憶體快取", on:false },
+    { key:"cors",        name:"CORS 跨域", on:false },
+    { key:"health",      name:"健康檢查", on:false },
+    { key:"bg",          name:"背景服務", on:false }
+  ];
+  var togglesEl = $("#genToggles"), codeEl = $("#genCode");
+  var currentCode = "";
+
+  function isOn(key){ return features.filter(function(f){ return f.key === key; })[0].on; }
+
+  function generate(){
+    var L = [];
+    L.push("var builder = WebApplication.CreateBuilder(args);");
+    L.push("");
+    L.push("// ── 階段一：註冊服務 ──");
+    if (isOn("controllers")) L.push("builder.Services.AddControllers();");
+    if (isOn("efcore")){
+      L.push("builder.Services.AddDbContext<AppDb>(opt =>");
+      L.push("    opt.UseSqlServer(builder.Configuration");
+      L.push("        .GetConnectionString(\"Default\")));");
+    }
+    if (isOn("jwt")){
+      L.push("builder.Services.AddAuthentication(\"Bearer\")");
+      L.push("    .AddJwtBearer();");
+      L.push("builder.Services.AddAuthorization();");
+    }
+    if (isOn("swagger")) L.push("builder.Services.AddOpenApi();");
+    if (isOn("signalr")) L.push("builder.Services.AddSignalR();");
+    if (isOn("cache")) L.push("builder.Services.AddMemoryCache();");
+    if (isOn("cors")){
+      L.push("builder.Services.AddCors(opt =>");
+      L.push("    opt.AddDefaultPolicy(p => p");
+      L.push("        .WithOrigins(\"https://example.com\")");
+      L.push("        .AllowAnyHeader().AllowAnyMethod()));");
+    }
+    if (isOn("health")) L.push("builder.Services.AddHealthChecks();");
+    if (isOn("bg")) L.push("builder.Services.AddHostedService<CleanupService>();");
+    L.push("builder.Services.AddScoped<IOrderService, OrderService>();");
+    L.push("");
+    L.push("var app = builder.Build();");
+    L.push("");
+    L.push("// ── 階段二：排管線（順序即邏輯）──");
+    L.push("app.UseHttpsRedirection();");
+    if (isOn("cors")) L.push("app.UseCors();");
+    if (isOn("swagger")){
+      L.push("if (app.Environment.IsDevelopment())");
+      L.push("    app.MapOpenApi();");
+    }
+    if (isOn("jwt")){
+      L.push("app.UseAuthentication();  // 先驗身分");
+      L.push("app.UseAuthorization();   // 再查權限");
+    }
+    L.push("");
+    L.push("// ── 掛端點 ──");
+    if (isOn("controllers")) L.push("app.MapControllers();");
+    if (isOn("minimal")){
+      L.push("app.MapGet(\"/api/ping\", () => new { ok = true });");
+    }
+    if (isOn("signalr")) L.push("app.MapHub<ChatHub>(\"/chatHub\");");
+    if (isOn("health")) L.push("app.MapHealthChecks(\"/health\");");
+    if (!isOn("controllers") && !isOn("minimal") && !isOn("signalr") && !isOn("health")){
+      L.push("app.MapGet(\"/\", () => \"Hello ASP.NET Core\");");
+    }
+    L.push("");
+    L.push("app.Run();");
+    currentCode = L.join("\n");
+    codeEl.textContent = currentCode;
+    codeEl.removeAttribute("data-highlighted");
+    if (window.hljs){ try { hljs.highlightElement(codeEl); } catch(e){} }
+  }
+
+  function renderToggles(){
+    togglesEl.innerHTML = features.map(function(f){
+      return '<button class="tgl" data-key="' + f.key + '" aria-pressed="' + f.on + '">' +
+        (f.on ? "✓ " : "") + f.name + '</button>';
+    }).join("");
+    $all(".tgl", togglesEl).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var f = features.filter(function(x){ return x.key === btn.getAttribute("data-key"); })[0];
+        f.on = !f.on;
+        renderToggles(); generate();
+      });
+    });
+  }
+  $("#genCopy").addEventListener("click", function(){ copyText(currentCode, this); });
+  renderToggles(); generate();
+})();
+
+/* ============================================================
+   實作台 8：請求生命週期步進器
+   ============================================================ */
+(function labJourney(){
+  var steps = [
+    { name:"瀏覽器", sub:"使用者點擊", detail:"<b>瀏覽器</b>組裝 HTTP 請求：方法 GET、路徑 /api/orders、標頭帶著 Cookie 或 Token，透過網路送往伺服器。這是整趟旅程的起點。" },
+    { name:"反向代理", sub:"Nginx / IIS", detail:"<b>反向代理</b>先接住連線：解密 HTTPS、檢查基本防護，再把請求轉交給後面的 Kestrel。正式環境的門面與保全。" },
+    { name:"Kestrel", sub:"接連線解 HTTP", detail:"<b>Kestrel</b> 把網路位元組解析成 HttpContext 物件：Request、Response、User 都包在這個隨身包裡，交給 Middleware 管線。" },
+    { name:"Middleware", sub:"洋蔥管線", detail:"請求依序穿過<b>管線</b>：例外處理、HTTPS 轉址、靜態檔、路由比對、身分驗證、授權檢查。任何一層都能短路攔截。" },
+    { name:"路由命中", sub:"找到端點", detail:"<b>路由</b>比對 URL 範本，命中 OrdersController.GetAll，參數被擷取出來，準備交給處理者。" },
+    { name:"Controller", sub:"業務邏輯", detail:"<b>Controller</b> 從 DI 容器拿到注入的 Service，呼叫業務邏輯。它只管 HTTP 進出，真正的規則在 Service 層。" },
+    { name:"EF Core", sub:"查資料庫", detail:"<b>EF Core</b> 把 LINQ 查詢翻成 SQL 送往資料庫，結果包回 C# 物件。快取若命中，這站可以跳過。" },
+    { name:"回應返回", sub:"JSON 出門", detail:"結果序列化成 <b>JSON</b>，沿管線逆序穿出（紀錄、壓縮、加上標頭），經 Kestrel 與代理回到瀏覽器。旅程完成，全程可能只要幾十毫秒。" }
+  ];
+  var idx = 0;
+  var stepsEl = $("#journeySteps"), detailEl = $("#journeyDetail");
+  function render(){
+    stepsEl.innerHTML = steps.map(function(s, i){
+      var cls = i < idx ? "done" : (i === idx ? "now" : "");
+      return '<div class="j-step ' + cls + '"><b>' + (i + 1) + ". " + s.name +
+        '</b><span>' + s.sub + '</span></div>';
+    }).join("");
+    detailEl.innerHTML = steps[idx].detail;
+    $("#jPrev").disabled = idx === 0;
+    $("#jNext").disabled = idx === steps.length - 1;
+    $("#jNext").textContent = idx === steps.length - 1 ? "旅程完成 ✓" : "下一步 →";
+  }
+  $("#jNext").addEventListener("click", function(){ if (idx < steps.length - 1){ idx++; render(); } });
+  $("#jPrev").addEventListener("click", function(){ if (idx > 0){ idx--; render(); } });
+  $("#jReset").addEventListener("click", function(){ idx = 0; render(); });
+  render();
+})();
+
+/* ============================================================
+   速記卡
+   ============================================================ */
+(function flashcards(){
+  var order = FLASHCARDS.map(function(_, i){ return i; });
+  var pos = 0, known = {};
+  var card = $("#flashCard");
+  function render(){
+    var c = FLASHCARDS[order[pos]];
+    card.classList.remove("flipped");
+    $("#flashCat").textContent = "FLASHCARD · " + c.cat;
+    $("#flashQ").textContent = c.q;
+    $("#flashA").textContent = c.a;
+    $("#flashChant").textContent = c.chant;
+    $("#flashPos").textContent = (pos + 1) + " / " + FLASHCARDS.length;
+    var knownCount = Object.keys(known).length;
+    $("#flashScore").innerHTML = "已記住 <b>" + knownCount + "</b> / " + FLASHCARDS.length + " 張" +
+      (knownCount === FLASHCARDS.length ? " — 全部記住了，去測驗驗收吧！" : "");
+  }
+  function move(delta){
+    pos = (pos + delta + FLASHCARDS.length) % FLASHCARDS.length;
+    render();
+  }
+  card.addEventListener("click", function(){ card.classList.toggle("flipped"); });
+  $("#flashPrev").addEventListener("click", function(){ move(-1); });
+  $("#flashNext").addEventListener("click", function(){ move(1); });
+  $("#flashShuffle").addEventListener("click", function(){
+    for (var i = order.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = order[i]; order[i] = order[j]; order[j] = t;
+    }
+    pos = 0; render();
+  });
+  $("#flashKnow").addEventListener("click", function(){
+    known[order[pos]] = true;
+    move(1);
+  });
+  $("#flashAgain").addEventListener("click", function(){
+    delete known[order[pos]];
+    move(1);
+  });
+  render();
+})();
+
+/* ============================================================
+   綜合測驗
+   ============================================================ */
+(function quiz(){
+  var order = [], pos = 0, score = 0, answered = false;
+  var letters = ["A","B","C","D"];
+
+  function shuffle(arr){
+    for (var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function start(){
+    order = shuffle(QUIZ.map(function(_, i){ return i; }));
+    pos = 0; score = 0;
+    $("#quizCard").style.display = "";
+    $("#quizResult").classList.remove("show");
+    render();
+  }
+  function render(){
+    answered = false;
+    var q = QUIZ[order[pos]];
+    $("#quizCat").textContent = q.cat;
+    $("#quizText").textContent = q.q;
+    $("#quizMeta").textContent = "第 " + (pos + 1) + " / " + QUIZ.length + " 題";
+    $("#quizScoreMeta").textContent = "答對 " + score;
+    $("#quizBarFill").style.width = (pos / QUIZ.length * 100) + "%";
+    var explain = $("#quizExplain");
+    explain.className = "q-explain";
+    explain.innerHTML = "";
+    $("#quizNext").style.display = "none";
+    $("#quizNext").textContent = pos === QUIZ.length - 1 ? "看結果 →" : "下一題 →";
+
+    // 選項順序也洗牌，避免背答案位置
+    var optOrder = shuffle(q.opts.map(function(_, i){ return i; }));
+    $("#quizOpts").innerHTML = optOrder.map(function(optIdx, i){
+      return '<button class="q-opt" data-opt="' + optIdx + '">' +
+        '<span class="letter">' + letters[i] + '</span><span>' + esc(q.opts[optIdx]) + '</span></button>';
+    }).join("");
+    $all(".q-opt").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        if (answered) return;
+        answered = true;
+        var chosen = +btn.getAttribute("data-opt");
+        var correct = chosen === q.ans;
+        if (correct) score++;
+        $all(".q-opt").forEach(function(b){
+          b.disabled = true;
+          if (+b.getAttribute("data-opt") === q.ans) b.classList.add("correct");
+          else if (b === btn) b.classList.add("wrong");
+        });
+        explain.innerHTML = "<b>" + (correct ? "答對了！" : "答錯了。") + "</b> " + q.exp;
+        explain.classList.add("show");
+        $("#quizScoreMeta").textContent = "答對 " + score;
+        $("#quizBarFill").style.width = ((pos + 1) / QUIZ.length * 100) + "%";
+        $("#quizNext").style.display = "";
+      });
+    });
+  }
+  $("#quizNext").addEventListener("click", function(){
+    if (pos < QUIZ.length - 1){ pos++; render(); }
+    else {
+      $("#quizCard").style.display = "none";
+      var result = $("#quizResult");
+      result.classList.add("show");
+      $("#quizFinalScore").textContent = score + " / " + QUIZ.length;
+      var msg;
+      if (score >= 22) msg = "接近滿分！框架骨幹已經內化，可以去讀原始碼或挑戰 Clean Architecture 了。";
+      else if (score >= 18) msg = "很扎實，面試基本盤穩了。把答錯的題目對應模組再看一次就完美。";
+      else if (score >= 14) msg = "入門成功，骨幹概念有了。建議重玩實作台 1、2、3，再回來測一次。";
+      else if (score >= 8) msg = "還在打地基，別灰心：照學習路線 Stage 1、2 順序讀，配合速記卡每天翻一輪。";
+      else msg = "剛起步很正常。先看心智圖背口訣，再從模組 1 開始，一天三章，一週後回來測。";
+      $("#quizFinalMsg").textContent = msg;
+      result.scrollIntoView({ behavior:"smooth", block:"center" });
+    }
+  });
+  $("#quizRestart").addEventListener("click", start);
+  start();
+})();
+</script>
+</body>
+</html>
